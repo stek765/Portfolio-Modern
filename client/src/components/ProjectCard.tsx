@@ -11,6 +11,8 @@ export interface Project {
   icon?: LucideIcon;
   technologies: string[];
   githubUrl?: string;
+  // logos and icons: show whole instead of cropping
+  imageFit?: 'contain';
 }
 
 interface ProjectCardProps {
@@ -78,7 +80,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               height={480}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className={project.imageFit === 'contain' ? "w-full h-full object-contain p-8" : "w-full h-full object-cover"}
               animate={{ scale: isHovered ? 1.1 : 1 }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             />
