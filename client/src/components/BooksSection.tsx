@@ -17,7 +17,7 @@ const books: Book[] = [
     title: 'Hacking: The Art of Exploitation',
     author: 'Jon Erickson',
     cover: 'https://covers.openlibrary.org/b/id/1984286-L.jpg',
-    githubUrl: 'https://github.com/stek765/Hacking_book-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/Hacking_book-learning',
     note: 'Buffer overflows, shellcode, GDB',
   },
   {
@@ -25,7 +25,7 @@ const books: Book[] = [
     title: 'The Rust Programming Language',
     author: 'Steve Klabnik & Carol Nichols',
     cover: 'https://covers.openlibrary.org/b/id/8508621-L.jpg',
-    githubUrl: 'https://github.com/stek765/RUST-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/RUST-learning',
     note: 'Ownership, borrowing, systems programming',
   },
   {
@@ -33,7 +33,7 @@ const books: Book[] = [
     title: 'Learn to Program with Assembly',
     author: 'Jonathan Bartlett',
     cover: 'https://covers.openlibrary.org/b/id/13499284-L.jpg',
-    githubUrl: 'https://github.com/stek765/ASSEMBLY-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/ASSEMBLY-learning',
     note: 'x86-64, syscalls, memory internals',
   },
   {
@@ -41,7 +41,7 @@ const books: Book[] = [
     title: 'The C Programming Language',
     author: 'Kernighan & Ritchie',
     cover: 'https://covers.openlibrary.org/b/id/6684943-L.jpg',
-    githubUrl: 'https://github.com/stek765/C-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/C-learning',
     note: 'The classic — pointers, memory, low-level C',
   },
   {

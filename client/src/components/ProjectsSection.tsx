@@ -25,7 +25,7 @@ const projects: Project[] = [
     description: 'Decomposing signals into their frequency components — real-time equalizer, phasors, and spectral analysis.',
     image: `${import.meta.env.BASE_URL}fourier-waves.jpg`,
     technologies: ['Python', 'NumPy/SciPy', 'DSP'],
-    githubUrl: 'https://github.com/stek765/Sistemi-Segnali-ed-Elaborazione-immagini',
+    githubUrl: 'https://github.com/stek765/university-courses/tree/main/Sistemi-Segnali-ed-Elaborazione-immagini',
   },
   {
     id: 'visual-crypto',
@@ -57,7 +57,7 @@ const projects: Project[] = [
     description: 'Notes, diagrams, and summaries on the fundamentals of modern cryptography and network security.',
     image: 'https://github.com/user-attachments/assets/3edce1cf-e016-4763-99a5-88076f285b04',
     technologies: ['Cryptography', 'Security', 'Notes'],
-    githubUrl: 'https://github.com/stek765/Crittografia-e-Network-Security',
+    githubUrl: 'https://github.com/stek765/university-courses/tree/main/Crittografia-e-Network-Security',
   },
   {
     id: 'wifi-printers',
@@ -73,7 +73,7 @@ const projects: Project[] = [
     description: 'Exploration of x86-64 Assembly, system calls, and memory management.',
     image: 'https://github.com/user-attachments/assets/8b054e0c-4a96-4ed8-8834-f7906385aa52',
     technologies: ['Assembly', 'x86-64'],
-    githubUrl: 'https://github.com/stek765/ASSEMBLY-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/ASSEMBLY-learning',
   },
   {
     id: 'rust-learning',
@@ -81,7 +81,7 @@ const projects: Project[] = [
     description: 'Memory safety, concurrency, and systems programming exercises.',
     image: 'https://github.com/user-attachments/assets/09f5b0d1-8f71-4bd1-aa74-dd95e0f52891',
     technologies: ['Rust', 'Systems'],
-    githubUrl: 'https://github.com/stek765/RUST-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/RUST-learning',
   },
   {
     id: 'c-learning',
@@ -89,7 +89,7 @@ const projects: Project[] = [
     description: 'Memory management, pointers, and system-level programming.',
     image: 'https://github.com/user-attachments/assets/b404ce45-e485-4583-b89d-a4dea663dbc4',
     technologies: ['C', 'Low-Level'],
-    githubUrl: 'https://github.com/stek765/C-learning',
+    githubUrl: 'https://github.com/stek765/programming-languages-notes/tree/main/C-learning',
   },
   {
     id: 'calory-app',
