@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Github, FileText } from 'lucide-react';
+import { Github, FileText, PenLine } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -31,6 +31,30 @@ export default function Footer() {
           >
             <FileText className="w-4 h-4" />
             <span>Resume</span>
+          </motion.a>
+
+          <motion.a
+            href="https://stekblog.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground/60 hover:text-primary transition-colors flex items-center gap-2 text-sm font-mono"
+            whileHover={{ scale: 1.05, x: -2 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <PenLine className="w-4 h-4" />
+            <span>Blog</span>
+          </motion.a>
+
+          <motion.a
+            href="https://github.com/stekblog"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground/60 hover:text-primary transition-colors flex items-center gap-2 text-sm font-mono"
+            whileHover={{ scale: 1.05, x: -2 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Github className="w-4 h-4" />
+            <span>stekblog</span>
           </motion.a>
 
           <motion.a

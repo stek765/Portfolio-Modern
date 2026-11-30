@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Mail, Github, FileText, Check } from 'lucide-react';
+import { ArrowUpRight, Mail, Github, FileText, Check, PenLine } from 'lucide-react';
 
 const CONTACT_EMAIL = 'stefanozanolli765@gmail.com';
 
@@ -149,6 +149,20 @@ export default function ContactSection() {
               <Button variant="outline" size="lg" className="gap-2 border-primary/30 hover:border-primary hover:bg-primary/5">
                 <Github className="w-4 h-4" />
                 GitHub
+              </Button>
+            </motion.a>
+
+            <motion.a
+              href="https://stekblog.pages.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="link-blog-contact"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Button variant="outline" size="lg" className="gap-2 border-primary/30 hover:border-primary hover:bg-primary/5">
+                <PenLine className="w-4 h-4" />
+                Blog
               </Button>
             </motion.a>
           </motion.div>
