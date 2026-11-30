@@ -1,0 +1,59 @@
+/* la sezione fa da ponte: sopra il nero del percorso, sotto il blu della sera che continua nei contatti */
+.sec {
+  --draw: 0;
+  position: relative; margin-top: clamp(40px, 6vh, 80px); padding: clamp(150px, 24vh, 260px) 0 clamp(120px, 18vh, 200px);
+  background: linear-gradient(var(--base) 45%, var(--dusk));
+}
+
+/* la linea tratteggiata del futuro che scende dal percorso, disegnata mentre scorri */
+.thread { position: absolute; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.dash, .corner { fill: none; stroke: rgb(242 242 242 / 0.35); stroke-width: 2; }
+.dash { stroke-dasharray: 6 7; }
+.drawMask { fill: none; stroke: #fff; stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
+
+.q { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: 30px; }
+/* incisione: lettere chiare con un'ombra scura sopra e un filo di luce sotto, come scavate nella pietra */
+.q p {
+  font-family: var(--f-poem); font-style: normal; text-transform: uppercase; font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  line-height: 1.55; letter-spacing: 0.16em; max-width: 30ch; margin: 0; color: #d8d4cb;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.9), 0 1px 0 rgb(255 255 255 / 0.07);
+  transition: text-shadow 1.6s var(--ease);
+}
+.q[data-on] p { text-shadow: 0 -1px 0 rgb(0 0 0 / 0.9), 0 1px 0 rgb(255 255 255 / 0.07), 0 0 28px rgb(255 170 80 / 0.25); }
+.q::after { content: ""; width: 56px; height: 1px; background: var(--ink-35); }
+.q cite { font-style: normal; font-size: 0.75rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-60); opacity: 0; transition: opacity 1.2s var(--ease) 1.4s; }
+.q[data-on] cite { opacity: 1; }
+.w { display: inline-block; white-space: pre; opacity: 0.06; filter: blur(6px); }
+.q[data-on] .w { animation: focus 1.4s var(--ease) forwards; }
+@keyframes focus { to { opacity: 1; filter: blur(0); } }
+
+.sunLayer { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; overflow: clip; pointer-events: none; }
+/* il sole: stesse misure e colori del canvas dei contatti (SUN in PixelGuy).
+   --e va da 0 (dietro la frase: grande, sfocato, tenue) a 1 (arrivato: nitido, scala 1) */
+.sun {
+  --e: 0; --a: 1;
+  position: absolute; z-index: 0; left: 0; top: 0; width: 800px; height: 800px; margin: -400px 0 0 -400px;
+  pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease); will-change: translate, opacity;
+}
+.sun[data-on] { opacity: var(--a); transition: opacity 0.25s linear; }
+/* dietro la frase è solo una brace calda e sfocata (arancio, non giallo); scendendo si spegne
+   e al suo posto si accende il sole in pixel, che arriva identico a quello del canvas */
+.ember {
+  position: absolute; left: 50%; top: 50%; width: min(46vw, 560px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 236 190 / 0.5) 0, rgb(255 190 110 / 0.4) 12%, rgb(255 160 75 / 0.3) 26%, rgb(220 110 50 / 0.16) 44%, rgb(200 90 40 / 0.06) 58%, transparent 72%);
+  opacity: calc(1 - var(--e) * var(--e)); scale: calc(1 - var(--e) * 0.55);
+}
+.halo {
+  position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgb(255 214 140 / 0.55), rgb(255 214 140 / 0));
+  opacity: max(0, var(--e) * 2 - 1);
+}
+.disk {
+  position: absolute; left: calc(50% - 60px); top: calc(50% - 60px); shape-rendering: crispEdges; transform-origin: 60px 60px;
+  opacity: max(0, var(--e) * 2 - 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w { opacity: 1; filter: none; }
+  .drawMask { stroke-dashoffset: 0; }
+}

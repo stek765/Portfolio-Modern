@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa1aa"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc00"/></marker><radialGradient id="hw"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffcc00"/></radialGradient></defs><rect width="640" height="360" fill="#111316"/><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity="0.05"/></pattern><rect width="640" height="360" fill="url(#g)"/>
+<circle cx="230" cy="180" r="160" fill="#f2f2f2" fill-opacity="0.025" stroke="#3a3f46" stroke-width="1.6"/>
+<circle cx="230" cy="180" r="120" fill="#f2f2f2" fill-opacity="0.035" stroke="#4a5058" stroke-width="1.6"/>
+<circle cx="230" cy="180" r="80" fill="#f2f2f2" fill-opacity="0.05" stroke="#6b727b" stroke-width="1.6"/>
+<circle cx="230" cy="180" r="40" fill="url(#hw)"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle"><text x="230" y="185" font-size="13" font-weight="600" fill="#111316">Hardware</text>
+<g font-size="13" fill="#c9d1d9"><text x="230" y="126">Kernel</text><text x="230" y="86">Shell</text><text x="230" y="46">Applications</text></g></g>
+<path d="M270 180H392" stroke="#ffcc00" stroke-width="2" marker-end="url(#y)"/>
+<g font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="13" fill="#f2f2f2"><text x="410" y="150">terminals</text><text x="410" y="185">disks</text><text x="410" y="220">network</text></g>
+<g stroke="#5b626b" stroke-width="1.5"><path d="M404 145h-6M404 180h-6M404 215h-6"/><path d="M398 145V215"/></g>
+<text x="410" y="270" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#8b949e">fork() · pipe() · exec()</text>
+</svg>

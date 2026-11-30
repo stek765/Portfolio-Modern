@@ -1,42 +1,81 @@
+/* Token. Ogni valore del sito viene da qui.
+   Colore: base quasi nera 90%, testo chiaro, UN accento giallo (logo, bottone principale, traccia dell'oscilloscopio). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --base: #0b0c0d;
+  --surface: #131517;
+  --dusk: #12162b;
+  --ink: #f2f2f2;
+  --ink-60: rgb(242 242 242 / 0.6);
+  --ink-35: rgb(242 242 242 / 0.35);
+  --rule: rgb(242 242 242 / 0.1);
+  --accent: #ffcc00;
+
+  --f-display: var(--f-sans), system-ui, sans-serif;
+  --f-text: var(--f-sans), system-ui, sans-serif;
+  --f-poem: var(--f-serif), Georgia, serif;
+
+  /* Scala: una cosa enorme, il resto piccolo. */
+  --t-small: 0.8125rem;
+  --t-body: 1.0625rem;
+  --t-lead: 1.3125rem;
+  --t-h3: 1.75rem;
+  --t-h2: clamp(2.6rem, 6vw, 5.2rem);
+  --t-hero: clamp(3.2rem, 9.4vw, 9.5rem);
+
+  --d-fast: 0.15s;
+  --d-base: 0.25s;
+  --d-enter: 0.9s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --max: 1320px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+* { box-sizing: border-box; }
+html { background: var(--base); color: var(--ink); scroll-behavior: smooth; }
+body { overflow-x: clip;
+  margin: 0; font-family: var(--f-text); font-size: var(--t-body); line-height: 1.55; letter-spacing: -0.012em;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* Un solo bottone pieno per schermata, ad angoli vivi. Il resto: link sottolineati. */
+.btn {
+  display: inline-flex; align-items: center; height: 52px; padding: 0 26px; background: var(--accent); color: var(--base);
+  font-weight: 600; text-decoration: none; letter-spacing: -0.01em;
+  box-shadow: 0 2px 10px rgb(255 204 0 / 0.06); transition: transform var(--d-base) var(--ease), box-shadow var(--d-base) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(255 204 0 / 0.18); }
+.link { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; text-decoration-color: var(--ink-35); transition: text-decoration-color var(--d-base); }
+.link:hover { text-decoration-color: var(--ink); }
+
+/* Entrata: dalla nebbia a fuoco, a tempo (non legata al pixel di scroll). */
+[data-reveal] { opacity: 0; filter: blur(8px); transform: translateY(14px); transition: opacity var(--d-enter) var(--ease), filter var(--d-enter) var(--ease), transform var(--d-enter) var(--ease); }
+[data-reveal].in { opacity: 1; filter: none; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; filter: none; transform: none; }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Traccia di avanzamento sul bordo sinistro */
+.trace { position: fixed; left: max(6px, calc((100vw - 1320px) / 2 - 26px)); top: 96px; bottom: 32px; width: 1px; background: var(--rule); z-index: 9; pointer-events: none; }
+.trace::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--p, 0) * 100%); background: var(--ink-35); }
+.trace i { position: absolute; left: -3px; width: 7px; height: 1px; background: var(--ink-35); }
+.trace span { position: absolute; left: -3px; top: calc(var(--p, 0) * 100%); width: 7px; height: 7px; background: var(--accent); translate: 0 -50%; box-shadow: 0 0 12px rgb(255 204 0 / 0.6); }
+/* nome della sezione accanto al punto: appare con una piccola entrata a ogni cambio */
+.trace b {
+  position: absolute; left: 12px; bottom: 14px; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap;
+  font-weight: 500; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-60);
+  animation: chapter 2.6s var(--ease) both;
 }
+/* compare quando entri in una sezione nuova, poi si fa da parte */
+@keyframes chapter { 0% { opacity: 0; transform: translateY(-6px); } 12%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (max-width: 860px) { .trace b { display: none; } }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}

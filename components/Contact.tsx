@@ -1,0 +1,40 @@
+import { me, asset } from "@/lib/content";
+import s from "@/app/page.module.css";
+import PixelGuy from "./PixelGuy";
+
+// Home: finale al tramonto. Off the board: chiusura breve, che rimanda al lavoro.
+export default function Contact({ variant }: { variant: "home" | "more" }) {
+  if (variant === "more") {
+    return (
+      <footer id="end" className={`wrap ${s.moreEnd}`} data-chapter="The end">
+        <a className={s.backLink} href={asset("/#work")} data-reveal>Back to the firmware work</a>
+        <div className={s.endRow} data-reveal>
+          <a className="link" href={`mailto:${me.email}`}>{me.email}</a>
+          <a className="link" href={me.cv}>CV</a>
+          {me.links.map((l) => <a key={l.label} className="link" href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}
+        </div>
+        <div className={s.endFoot}><span>{me.name}</span><span>Italy</span></div>
+      </footer>
+    );
+  }
+  return (
+    <div className={s.sunset}>
+      <section id="contact" className={`wrap ${s.contact}`} data-chapter="Contact">
+        <div className={s.contactText}>
+          <h2 className={s.closing} data-reveal>Looking for firmware and embedded security work after graduation in 2027.</h2>
+          <div className={s.contactRow} data-reveal>
+            <a className="btn" href={`mailto:${me.email}`}>Write to me</a>
+            <a className="link" href={me.cv}>CV</a>
+            {me.links.map((l) => <a key={l.label} className="link" href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}
+          </div>
+          <p className={s.mail}>{me.email}</p>
+        </div>
+        <PixelGuy mode="sunset" className={s.sunsetScene} />
+      </section>
+      <footer className={`wrap ${s.foot}`}>
+        <span>{me.name}</span>
+        <span>Italy</span>
+      </footer>
+    </div>
+  );
+}
