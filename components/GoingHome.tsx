@@ -1,5 +1,6 @@
 "use client";
-// Hero di Side projects: l'omino torna a casa con la valigetta, entra, la finestra si accende
+// Hero di Side projects: l'omino torna a casa con la valigetta; sull'uscio lo aspetta la sua ragazza,
+// gli dà un bacio (un cuoricino che sale e si disperde) ed entrano insieme. La finestra si accende
 // e lo si vede di schiena che si siede al computer, col tè sulla scrivania; dal camino esce il fumo.
 // La lampada sulla porta è già accesa. Succede una volta sola, quando la scena entra nello schermo,
 // e poi resta così.
@@ -16,7 +17,8 @@ const lamp = { x: 342, y: ground - 52 };
 const win = { x: 362, y: house.wallTop + 12, w: 62, h: 38 };
 const chim = { x: 410, y: house.wallTop - 52 };
 // tempi in ms dall'inizio
-const T = { open: 1700, door: 2300, inside: 2800, lit: 3100, walkIn: 4100, sat: 4500, screen: 4700 };
+const T = { door: 2100, kiss: 2700, herIn: 3100, himIn: 2850, inside: 3400, lit: 3700, walkIn: 4600, sat: 5000, screen: 5200 };
+const HIM = 313, HER = 338, KISS = HIM + 17; // lui si ferma qui; lei lo aspetta davanti alla porta e gli salta incontro
 const ease = (p: number) => { const q = Math.min(1, Math.max(0, p)); return q * q * (3 - 2 * q); };
 const warm = (a: number) => `rgba(255,178,104,${a})`;
 
@@ -60,8 +62,10 @@ const ARM4 = [
 ] as (number | string)[][][];
 const WPAL: Record<string, string> = { H: "#1b1a1f", S: "#d1a682", C: "#3b4f75", D: "#2c3b59", W: "#e9e4da", P: "#2c313e", Q: "#1f232b", K: "#111214", A: "#33466a" };
 
+// frame -1 = fermo: gambe del passaggio ma senza il saltello del passo, i piedi restano a terra
 function drawWalker(ctx: CanvasRenderingContext2D, x: number, feet: number, frame: number, bag = true) {
-  const P = 2, ox = Math.round(x / P) * P - 7 * P, bob = frame % 2 ? -P : 0, oy = feet - 19 * P + bob;
+  const still = frame < 0; if (still) frame = 1;
+  const P = 2, ox = Math.round(x / P) * P - 7 * P, bob = frame % 2 && !still ? -P : 0, oy = feet - 19 * P + bob;
   const dot = (c: number, r: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(ox + c * P, oy + r * P, P, P); };
   // valigetta nella mano lontana, dietro a tutto
   if (bag) {
@@ -70,6 +74,74 @@ function drawWalker(ctx: CanvasRenderingContext2D, x: number, feet: number, fram
   }
   [...TOP, ...LEGS4[frame]].forEach((row, r) => [...row].forEach((ch, c) => { if (WPAL[ch]) dot(c, r, WPAL[ch]); }));
   ARM4[frame].forEach(([c, r, k]) => dot(c as number, r as number, WPAL[(k as string) ?? "A"]));
+}
+
+// lei: guarda a sinistra (verso di lui). Capelli lunghi ricci scuri, fiore rosso, occhiali, rossetto,
+// maglia nera aderente con la vita stretta, gonna corta color vino. Disegnata verso destra come lui
+// e specchiata; una riga più bassa di lui (36 px). Le righe 0-10 sono il busto (oscilla), 11+ i fianchi.
+const GTOP = [
+  "...hhcchhh....",
+  "..hhhhhSSSS...",
+  ".hhRRhhSGGS...",
+  ".cRRRhhSSpS...",
+  "hhhRhhhSSL....",
+  "hhchhhh.SS....",
+  "hhhhhBBBBB....",
+  "hhchhBBBBBB...",
+  ".hhhhBBBBBB...",
+  "..chhBBBBB....",
+  "...hhBBBB.....",
+  "....VVVVVV....",
+];
+const SKIRT = "...VVVVVVVV...";
+// gambina alzata all'indietro (la gamba lontana piegata, il piede su), l'altra dritta
+const POP = [SKIRT, ".....QQPP.....", "....QQ.PP.....", "..KQQ..PP.....", ".......PP.....", ".......KKK...."];
+// lei di schiena, quando entra dalla porta: solo capelli e fiore, braccia lungo i fianchi; due pose del passo
+const GBACK = [
+  "...hhcchhh....",
+  "..hhhhhhhhh...",
+  "..hhhhhhRRh...",
+  "..hhchhRRRh...",
+  ".hhhhhhhhhhh..",
+  ".hhhchhhhchh..",
+  ".AhhhhhhhhhA..",
+  ".AhhhhchhhhA..",
+  ".AhhhhhhhhhA..",
+  ".S.hhhhhhh.S..",
+  "...BBBBBBB....",
+  "...VVVVVVV....",
+];
+const BACKLEGS = [
+  ["..VVVVVVVVV...", "....PP..PP....", "....PP..PP....", "....PP..PP....", "....PP..PP....", "....KK..KK...."],
+  ["..VVVVVVVVV...", "....PP..PP....", "....PP..PP....", "....PP..QQ....", "....PP..KK....", "....KK........"],
+];
+const GPAL: Record<string, string> = { h: "#3d2419", c: "#5c3828", R: "#d0303a", G: "#0e0a09", S: "#dcae8e", p: "#e8848a", L: "#c2323f", B: "#25242b", V: "#7a2a3a", P: "#d9ab8b", Q: "#c19474", K: "#121215", A: "#4a4853" };
+// braccio vicino piegato dietro la schiena, colonna e riga nella griglia di lei
+// le mani unite (2x2 quadretti di pelle) spuntano dietro la schiena, sopra i capelli, così si leggono
+const BEHIND = [[6, 6], [5, 7], [5, 8], [4, 8], [2, 9, "S"], [3, 9, "S"], [2, 10, "S"], [3, 10, "S"], [1, 10, "S"]] as (number | string)[][];
+
+// legs: righe delle gambe; arm: braccio (null = dietro la schiena); sway: busto spostato di ±1 quadretto; lift: px da terra
+function drawGirl(ctx: CanvasRenderingContext2D, x: number, feet: number, legs: string[], arm: (number | string)[][], sway = 0, lift = 0, top = GTOP) {
+  const P = 2, ox = Math.round(x / P) * P - 7 * P, oy = feet - 18 * P - Math.round(lift / P) * P;
+  const dot = (c: number, r: number, col: string) => { ctx.fillStyle = col; ctx.fillRect(ox + (13 - c - (r < 11 ? sway : 0)) * P, oy + r * P, P, P); };
+  [...top, ...legs].forEach((row, r) => [...row].forEach((ch, c) => { if (GPAL[ch]) dot(c, r, GPAL[ch]); }));
+  arm.forEach(([c, r, k]) => dot(c as number, r as number, k ? GPAL.S : GPAL.A));
+}
+const gLegs = (f: number) => LEGS4[f].map((row, r) => (r === 0 ? SKIRT : row));
+const gArm = (f: number) => ARM4[f].map(([c, r, k]) => [c, (r as number) - 1, k ?? ""]);
+
+// il bacio: un cuoricino che sale e poi si sbriciola in pixel che si perdono nell'aria
+const HEART = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."];
+function drawKiss(ctx: CanvasRenderingContext2D, x: number, y: number, p: number) {
+  const s = Math.max(0, (p - 0.35) / 0.65);
+  let i = 0;
+  HEART.forEach((row, r) => [...row].forEach((ch, c) => {
+    i++;
+    if (ch !== "X") return;
+    const dx = (c - 3) * (1 + s * 4) + Math.sin(i * 12.9) * s * 10, dy = r - p * 24 + Math.cos(i * 7.3) * s * 9 - s * s * 8;
+    ctx.fillStyle = `rgba(255,${120 + 10 * (r % 2)},150,${Math.min(1, p * 6) * (1 - s)})`;
+    ctx.fillRect(Math.round(x + dx), Math.round(y + dy), 1, 1);
+  }));
 }
 
 export default function GoingHome() {
@@ -128,7 +200,7 @@ export default function GoingHome() {
       ctx.fillStyle = wg; ctx.fillRect(house.x, house.wallTop, 90, ground - house.wallTop);
 
       // porta e lampada
-      const open = t > T.open && t < T.inside + 150;
+      const open = t < T.inside + 150; // aperta dall'inizio: lei è uscita sull'uscio ad aspettarlo
       ctx.fillStyle = open ? "#1a1310" : "#4a3324"; ctx.fillRect(door.x, door.y, door.w, ground - door.y);
       if (open) { ctx.fillStyle = warm(0.5); ctx.fillRect(door.x + 2, door.y + 2, door.w - 4, ground - door.y - 2); }
       else { ctx.fillStyle = "#c9a27e"; ctx.fillRect(door.x + door.w - 6, door.y + 20, 2, 2); }
@@ -203,19 +275,33 @@ export default function GoingHome() {
       ctx.strokeStyle = "#3d3438"; ctx.lineWidth = 2; ctx.strokeRect(win.x - 1, win.y - 1, win.w + 2, win.h + 2);
       ctx.fillStyle = "#4a4046"; ctx.fillRect(win.x - 4, win.y + win.h + 1, win.w + 8, 3);
 
-      // lui che torna a casa: passo regolare, arriva alla porta già aperta ed entra
+      // lui torna a casa; lei lo aspetta sull'uscio, si alza in punta di piedi per il bacio, ed entrano
       if (t < T.inside) {
-        const from = 240, stop = door.x + door.w / 2;
-        const walking = t < T.door;
-        const x = walking ? from + (stop - from) * (t / T.door) : stop;
-        ctx.globalAlpha = Math.min(1, t / 300, t > T.door ? Math.max(0, 1 - (t - T.door) / (T.inside - T.door)) : 1);
-        drawWalker(ctx, x, ground, walking ? Math.floor(t / 190) % 4 : 1);
+        const walk = (a: number, b: number, t1: number, t2: number) => a + (b - a) * Math.min(1, Math.max(0, (t - t1) / (t2 - t1)));
+        const fade = (t1: number, t2: number) => Math.max(0, Math.min(1, 1 - (t - t1) / (t2 - t1)));
+        const stop = door.x + door.w / 2;
+        // lei: lo aspetta con le mani dietro la schiena dondolando con le spalle; quando lui arriva gli va
+        // incontro, nel bacio alza la gambina, poi si gira verso la porta ed entra per prima (di schiena)
+        const MEET = T.door - 450;
+        let gx: number, legs: string[], arm: (number | string)[][], sway = 0, lift = 0, top = GTOP;
+        if (t < MEET) { gx = HER; legs = gLegs(1); arm = BEHIND; sway = Math.round(Math.sin(t / 260)); }
+        else if (t < T.door) { gx = walk(HER, KISS, MEET, T.door); const f = Math.floor(t / 150) % 4; legs = gLegs(f); arm = gArm(f); lift = f % 2 ? 2 : 0; }
+        else if (t < T.kiss) { gx = KISS; legs = POP; arm = gArm(0); }
+        else { gx = walk(KISS, stop, T.kiss, T.herIn); const f = Math.floor(t / 190) % 2; legs = BACKLEGS[f]; arm = []; top = GBACK; }
+        ctx.globalAlpha = fade(T.kiss + 150, T.herIn);
+        drawGirl(ctx, gx, ground, legs, arm, sway, lift, top);
+        // lui: cammina fino a lei, il bacio, poi la segue dentro
+        const walking = t < T.door, entering = t > T.himIn;
+        const x = walking ? walk(240, HIM, 0, T.door) : walk(HIM, stop, T.himIn, T.inside);
+        ctx.globalAlpha = Math.min(1, t / 300, fade(T.himIn + 200, T.inside));
+        drawWalker(ctx, x, ground, walking || entering ? Math.floor(t / 190) % 4 : -1);
         ctx.globalAlpha = 1;
       }
+      if (t > T.door + 150 && t < T.door + 1750) drawKiss(ctx, HIM + 7, ground - 44, (t - T.door - 150) / 1600);
     };
     const loop = (now: number) => { raf = requestAnimationFrame(loop); if ((visible || t0 < 0) && now - last >= 33) { last = now; draw(now); } };
     if (still) draw(0); else raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, []);
-  return <canvas ref={ref} className={st.offBoard} aria-label="Pixel art: I come home from work with my briefcase, and through the lit window you see me sit down at the computer with a tea while smoke rises from the chimney" />;
+  return <canvas ref={ref} className={st.offBoard} aria-label="Pixel art: I come home from work with my briefcase, my girlfriend waits at the door and gives me a kiss, we go in together, and through the lit window you see me sit down at the computer with a tea while smoke rises from the chimney" />;
 }
