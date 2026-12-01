@@ -33,6 +33,7 @@
 
 * { box-sizing: border-box; }
 html { background: var(--base); color: var(--ink); scroll-behavior: smooth; }
+main { overflow-x: clip; } /* il disco di Dystopia e il fumo sbordano: sul telefono allargavano la pagina */
 body { overflow-x: clip;
   margin: 0; font-family: var(--f-text); font-size: var(--t-body); line-height: 1.55; letter-spacing: -0.012em;
   -webkit-font-smoothing: antialiased;

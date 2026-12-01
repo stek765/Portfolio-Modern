@@ -6,6 +6,7 @@ import Trace from "@/components/Trace";
 import Header from "@/components/Header";
 import Contact from "@/components/Contact";
 import { featured, more, me, path, asset, type Work } from "@/lib/content";
+import SwipeDots from "@/components/SwipeDots";
 import PixelGuy from "@/components/PixelGuy";
 import s from "./page.module.css";
 
@@ -87,6 +88,8 @@ export default function Home() {
               <p className={s.headNote}>Firmware, the boards around it, and the security that decides who a device trusts.</p>
             </div>
 
+            {/* sul computer il mazzo non esiste (display: contents); sul telefono diventa una fila da sfogliare */}
+            <div className={s.deck} id="work-deck">
             {/* largo */}
             <article className={s.wide} data-reveal>
               <div className={s.wideMedia}><Media w={vt100} /></div>
@@ -108,6 +111,8 @@ export default function Home() {
               <div className={s.wideMedia}><Media w={can} /></div>
               <Text w={can} n={4} big />
             </article>
+            </div>
+            <SwipeDots target="work-deck" count={4} />
 
             <h3 className={s.moreTitle} data-reveal>More projects</h3>
             <ul className={s.grid}>

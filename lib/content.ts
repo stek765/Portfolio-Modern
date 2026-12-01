@@ -131,13 +131,18 @@ export const courses = [
 ];
 export const coursesUrl = gh("stek765/university-courses");
 
-export const smallRepos: { title: string; text: string; url: string; image?: string; fit?: "contain" | "light" | "icon" }[] = [
+export const smallRepos: { title: string; text: string; url?: string; image?: string; fit?: "contain" | "light" | "icon"; flow?: boolean; tag?: string }[] = [
   { title: "TV-Home", text: "Launcher for cheap Android TVs, with on-device search and playback.", url: gh("stekblog/TV-Home"), image: asset("/img/repos/tvhome.webp") },
   { title: "Wanderlust", text: "A fridge magnet opens a trip map; photos are encrypted in the browser.", url: gh("stekblog/wanderlust"), image: asset("/img/repos/wanderlust.webp"), fit: "contain" },
   { title: "OpenGym", text: "Gym tracker PWA with an AI coach, which I use every day.", url: gh("stekblog/opengym_my_version"), image: asset("/img/repos/opengym.webp"), fit: "icon" },
   { title: "Anello", text: "macOS menu on any file: archive, send, convert.", url: gh("stekblog/anello"), image: asset("/img/repos/anello-icon.webp"), fit: "icon" },
+  { title: "Windows tools for a business", text: "Order import and delivery planning, next to a legacy .NET and SQL Server system it never touches.", flow: true, tag: "In use since 2026" },
+  { title: "Obfuscation vs LLMs", text: "Tigress obfuscation on coreutils and classic algorithms, then LLMs as reverse engineers.", image: asset("/img/repos/obfuscation.svg"), fit: "contain" },
+  { title: "Memory bugs in C", text: "Five out-of-bounds writes (CWE-787), vulnerable and fixed, caught with AddressSanitizer.", image: asset("/img/repos/asan.svg"), fit: "contain" },
+  { title: "File Zen", text: "macOS app that tidies a folder by your rules or by guessing the topic, with a before and after preview.", image: asset("/img/repos/filezen.webp") },
   { title: "Temperature Tracker on Ethereum", text: "Solidity contract for authorized IoT sensor readings.", url: gh("stek765/Temperature-Tracker-on-Ethereum"), image: asset("/img/repos/temperature.svg"), fit: "light" },
   { title: "Shared KB for lectures", text: "Lecture recordings into structured Obsidian notes you can query.", url: gh("stek765/Shared-KB-for-LLM-audio-Recordings"), image: asset("/img/repos/sharedkb.svg"), fit: "contain" },
   { title: "winnow", text: "Reads the Instagram posts you save, checks each repo or model at the source, and keeps only what fits a profile you write.", url: gh("stekblog/winnow"), image: asset("/img/winnow.webp"), fit: "icon" },
   { title: "Wi-Fi Printers", text: "Flask and CUPS on a Raspberry Pi for legacy printers.", url: gh("stek765/Adding-Wi-Fi-to-Printers"), image: asset("/img/repos/printers.webp"), fit: "contain" },
+  { title: "Genetic algorithm, visual", text: "A genetic algorithm you can watch, used to optimize a search such as coverage tests.", image: asset("/img/repos/genetic.svg"), fit: "contain" },
 ];

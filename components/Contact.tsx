@@ -7,7 +7,7 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
   if (variant === "more") {
     return (
       <footer id="end" className={`wrap ${s.moreEnd}`} data-chapter="The end">
-        <a className={s.backLink} href={asset("/#work")} data-reveal>Back to work</a>
+        <a className={s.backLink} href={asset("/#work")} data-reveal data-end-title>Back to work</a>
         <div className={s.endRow} data-reveal>
           <a className="link" href={`mailto:${me.email}`}>{me.email}</a>
           <a className="link" href={me.cv}>CV</a>
@@ -21,7 +21,7 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
     <div className={s.sunset}>
       <section id="contact" className={`wrap ${s.contact}`} data-chapter="Contact">
         <div className={s.contactText}>
-          <h2 className={s.closing} data-reveal>Looking for firmware and embedded security work after graduation in 2027.</h2>
+          <h2 className={s.closing} data-reveal data-end-title>Looking for firmware and embedded security work after graduation in 2027.</h2>
           <div className={s.contactRow} data-reveal>
             <a className="btn" href={`mailto:${me.email}`}>Write to me</a>
             <a className="link" href={me.cv}>CV</a>

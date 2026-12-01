@@ -7,6 +7,8 @@ import Header from "@/components/Header";
 import Contact from "@/components/Contact";
 import ToolsFlow from "@/components/ToolsFlow";
 import SitesRail from "@/components/SitesRail";
+import DragRow from "@/components/DragRow";
+import SwipeDots from "@/components/SwipeDots";
 import Dystopia from "@/components/Dystopia";
 import { blog, books, booksUrl, courses, coursesUrl, smallRepos } from "@/lib/content";
 import s from "../page.module.css";
@@ -33,52 +35,52 @@ export default function More() {
         <section className={`wrap ${s.otherPage}`}>
           <BackLines className={s.backLines} />
           <Guide from="[data-lead]" />
-          <p className={s.step} data-step data-reveal><b>01</b><strong>In use</strong><span>tools and a blog that run every day</span></p>
-          <div className={s.exp2} data-chapter="Side projects">
-            <article className={s.expCard} data-reveal>
-              <div className={s.expMedia}><ToolsFlow /></div>
-              <h3 className={`${s.h3} ${s.winTitle}`}>
-                <svg className={s.win} viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" /></svg>
-                Windows tools for a business
-              </h3>
-              <p className={s.body}>Order import and delivery planning, built next to a legacy .NET and SQL Server system without touching it. In use since 2026.</p>
-            </article>
-            <article className={s.expCard} data-reveal style={{ transitionDelay: "120ms" }}>
-              <a className={s.expMedia} href={blog.url} target="_blank" rel="noreferrer"><img src={blog.image} alt="Stek Blog home page" loading="lazy" /></a>
+          <p className={s.step} data-step data-reveal><b>01</b><strong>Blog</strong><span>what I test on my homelab, a new verdict every week</span></p>
+          {/* il blog da solo: immagine grande a sinistra, testo a destra */}
+          <article className={s.expSolo} data-chapter="Side projects" data-reveal>
+            <a className={s.expMedia} href={blog.url} target="_blank" rel="noreferrer"><img src={blog.image} alt="Stek Blog home page" loading="lazy" /></a>
+            <div className={s.expCard}>
               <h3 className={s.h3}>{blog.title}</h3>
               <p className={s.body}>I test GitHub repos and tools on my homelab and publish the verdict.</p>
               <div className={s.links}>
                 <a className="link" href={blog.url} target="_blank" rel="noreferrer">Read the blog</a>
                 <a className="link" href={blog.org} target="_blank" rel="noreferrer">github.com/stekblog</a>
               </div>
-            </article>
-          </div>
+            </div>
+          </article>
 
           <p className={s.step} data-step data-reveal><b>02</b><strong>Websites</strong><span>sites and templates, hover to stop</span></p>
           <SitesRail />
 
-          <p className={s.step} data-step data-reveal><b>03</b><strong>Code</strong><span>smaller repos, each card opens on GitHub</span></p>
+          <p className={s.step} data-step data-reveal><b>03</b><strong>Code</strong><span>smaller repos, scroll sideways for more</span></p>
           <h3 className={s.subTitle} data-reveal data-chapter="Repos">Smaller repos</h3>
-          <ul className={s.repoGrid}>
-            {smallRepos.map((r, i) => (
-              <li key={r.title} data-reveal style={{ transitionDelay: `${(i % 4) * 80}ms` }}>
-                <a href={r.url} target="_blank" rel="noreferrer" className={s.repoCard}>
-                  <div className={`${s.repoCover} ${r.fit ? s[r.fit] : ""}`}>
-                    {r.image ? <img src={r.image} alt="" loading="lazy" /> : <span className={s.repoInitial}>{r.title}</span>}
+          {/* due righe che scorrono di lato come un'unica fila: trackpad o trascinando col mouse */}
+          <DragRow className={s.repoRow}>
+            <ul className={s.repoGrid}>
+              {smallRepos.map((r, i) => {
+                const inner = <>
+                  <div className={`${s.repoCover} ${r.fit ? s[r.fit] : ""} ${r.flow ? s.flowCover : ""}`}>
+                    {r.flow ? <ToolsFlow /> : r.image ? <img src={r.image} alt="" loading="lazy" /> : <span className={s.repoInitial}>{r.title}</span>}
+                    {r.tag && <em className={s.repoTag}>{r.tag}</em>}
                   </div>
                   <span className={s.cardTitle}>{r.title}</span>
                   <span className={s.cardText}>{r.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                </>;
+                return (
+                  <li key={r.title} data-reveal style={{ transitionDelay: `${(Math.floor(i / 2) % 4) * 80}ms` }}>
+                    {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className={s.repoCard}>{inner}</a> : <div className={s.repoCard}>{inner}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          </DragRow>
 
           <p className={s.step} data-step data-reveal><b>04</b><strong>Study</strong><span>notes from university</span></p>
           <div className={s.subHead} data-reveal>
             <h3 className={s.subTitle} data-chapter="University">University of Verona</h3>
             <p className={s.headNote}>I write my notes for every course and keep them public. Each card opens that course on GitHub.</p>
           </div>
-          <ul className={s.courses}>
+          <ul className={s.courses} id="courses-row">
             {courses.map((c, i) => (
               <li key={c.name} data-reveal style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
                 <a href={c.url} target="_blank" rel="noreferrer" className={s.courseCard}>
@@ -89,6 +91,7 @@ export default function More() {
               </li>
             ))}
           </ul>
+          <SwipeDots target="courses-row" count={courses.length} />
           <a className="link" href={coursesUrl} target="_blank" rel="noreferrer">Course notes on GitHub</a>
 
           <p className={s.step} data-step data-reveal><b>05</b><strong>Study</strong><span>notes from the books I learned from</span></p>
@@ -97,11 +100,10 @@ export default function More() {
           <ul className={s.shelf} data-reveal>
             {books.map((b) => (
               <li key={b.what} className={b.now ? s.bookNow : undefined}>
-                {b.now && <em className={s.nowTag}>In progress</em>}
                 <a href={booksUrl} target="_blank" rel="noreferrer" className={s.book}>
                   <img src={b.cover} alt={`${b.from} cover`} loading="lazy" />
                 </a>
-                <span className={s.bookName}>{b.what}</span>
+                <span className={s.bookName}>{b.what}{b.now && <em className={s.nowTag}>In progress</em>}</span>
               </li>
             ))}
           </ul>

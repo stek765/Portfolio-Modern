@@ -94,6 +94,9 @@
 .photo { margin: 0; position: relative; max-width: 460px; width: 100%; justify-self: center; }
 .photo img { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; filter: contrast(1.05); }
 .photoFrame { position: absolute; inset: 0; translate: 22px 22px; border: 1.5px solid var(--accent); }
+/* in alto a sinistra: un angolo giallo da mirino e, dietro, la luce calda da cui sembra illuminata la foto */
+.photo::before { content: ""; position: absolute; z-index: 2; top: -16px; left: -16px; width: 54px; height: 54px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); pointer-events: none; }
+.photo::after { content: ""; position: absolute; z-index: -1; top: -110px; left: -110px; width: 300px; height: 300px; background: radial-gradient(closest-side, rgb(255 150 70 / 0.24), rgb(255 150 70 / 0.08) 55%, transparent); pointer-events: none; }
 /* tocco sulla foto: luce calda di fine giornata dall'angolo in alto a sinistra (sugli alberi, dove si vede), e un riflesso
    di vetro che attraversa la foto una volta quando compare */
 .photoLight { position: absolute; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen;
@@ -136,7 +139,13 @@
 
 /* ---------- fuori dal firmware ---------- */
 .otherPage { padding-top: 0; }
-.pageHero { padding-top: clamp(150px, 24vh, 240px); padding-bottom: clamp(20px, 4vh, 40px); display: grid; gap: 26px; }
+.pageHero { padding-top: clamp(150px, 24vh, 240px); padding-bottom: clamp(20px, 4vh, 40px); display: grid; gap: 26px; position: relative; isolation: isolate; }
+/* la notte della casetta colora appena l'hero di blu: il nero resta il fondo, il blu sfuma verso il basso */
+.pageHero::before {
+  content: ""; position: absolute; z-index: -1; top: -140px; bottom: -120px; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
+  background: radial-gradient(55% 65% at 80% 62%, rgb(70 105 200 / 0.17), transparent 72%), radial-gradient(45% 55% at 18% 28%, rgb(60 85 170 / 0.09), transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent);
+}
 .pageTitle { font-family: var(--f-display); font-size: var(--t-hero); font-weight: 800; font-stretch: 118%; line-height: 0.88; letter-spacing: -0.045em; }
 .pageLead { color: var(--ink-60); font-size: var(--t-lead); max-width: 40ch; }
 /* Side projects: la scenetta della scrivania di sera, a destra del titolo dei libri, appoggiata sulla mensola */
@@ -174,7 +183,7 @@
   width: calc(50vw + 50%); overflow: hidden; padding-bottom: 18px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 90px, #000 85%, transparent);
 }
-.marquee { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.marquee { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; overflow-y: hidden; touch-action: pan-x pan-y; }
 .marquee::-webkit-scrollbar { display: none; }
 .marquee:hover { cursor: grab; }
 .marquee[data-dragging] { cursor: grabbing; user-select: none; }
@@ -205,8 +214,10 @@
 .exp2 { margin-top: clamp(40px, 7vh, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
 .expCard { display: grid; gap: 14px; align-content: start; }
 .expMedia { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); }
-.expMedia img { width: 100%; height: 100%; object-fit: cover; object-position: top left; filter: saturate(0.7) brightness(0.82); transition: transform 0.6s var(--ease), filter 0.6s var(--ease); }
-a.expMedia:hover img { filter: none; }
+.expMedia img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.6s var(--ease); }
+/* il blog da solo: immagine grande e testo accanto */
+.expSolo { margin-top: clamp(40px, 7vh, 72px); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+@media (max-width: 860px) { .expSolo { grid-template-columns: minmax(0, 1fr); } }
 a.expMedia:hover img { transform: scale(1.03); }
 
 .shelf { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px; align-items: end; }
@@ -220,7 +231,7 @@ a.expMedia:hover img { transform: scale(1.03); }
 .bookName { font-size: var(--t-small); color: var(--ink-60); }
 /* il libro che sto leggendo adesso: cartellino giallo sopra la copertina */
 .bookNow { position: relative; }
-.nowTag { position: absolute; z-index: 1; top: -11px; left: 50%; translate: -50% 0; white-space: nowrap; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0c0d; background: var(--accent, #ffcc00); padding: 4px 9px; pointer-events: none; }
+.nowTag { display: inline-block; margin-left: 8px; vertical-align: 1px; font-style: normal; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0b0c0d; background: var(--accent); padding: 3px 6px; }
 .bookNow .bookName { color: var(--ink); }
 
 .courses { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -242,10 +253,24 @@ a.expMedia:hover img { transform: scale(1.03); }
 .courseName { font-weight: 600; letter-spacing: -0.02em; }
 
 .repoGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.repoCard { display: grid; gap: 8px; text-decoration: none; }
+.repoCard { display: grid; gap: 8px; align-content: start; text-decoration: none; }
+/* repo minori: due righe che scorrono di lato come una sola fila, fino al bordo destro dello schermo */
+.repoRow {
+  width: calc(50vw + 50%); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 6px;
+  -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent);
+}
+.repoRow::-webkit-scrollbar { display: none; }
+.repoRow:hover { cursor: grab; }
+.repoRow[data-dragging] { cursor: grabbing; user-select: none; }
+.repoRow[data-dragging] a { pointer-events: none; }
+.repoRow .repoGrid { grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-template-columns: none; grid-auto-columns: clamp(230px, 21vw, 290px); row-gap: 34px; width: max-content; padding-right: 18vw; }
 .repoCover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); display: grid; place-items: center; }
 .repoCover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s var(--ease); }
 .repoCover.light { background: #e9e6df; }
+/* lo schema dei Windows tools dentro la card: fondo blu come lo schema, e un cartellino giallo che lo fa notare */
+.flowCover { background: #0c2b50; }
+.flowCover :global(svg) { position: absolute; inset: 0; }
+.repoTag { position: absolute; z-index: 1; top: 10px; left: 10px; font-style: normal; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0b0c0d; background: var(--accent); padding: 4px 8px; }
 .repoCover.light img { object-fit: contain; padding: 14%; }
 .repoCard:hover .repoCover img { transform: scale(1.04); }
 .repoInitial { padding: 18px; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1; text-align: center; color: var(--ink-60); }
@@ -357,3 +382,99 @@ a.expMedia:hover img { transform: scale(1.03); }
   mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
 }
 .backLines path { fill: none; stroke: rgb(242 242 242 / 0.07); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* ---------- solo computer: cose che esistono solo sul telefono ---------- */
+.deck { display: contents; }
+.tabbar, .dots { display: none; }
+
+/* ---------- TELEFONO: non è il sito rimpicciolito. Meno roba, file da sfogliare col pollice, menu in basso ---------- */
+@media (max-width: 700px) {
+  /* lo spazio per il menu in basso sta dentro l'ultima sezione, coi suoi colori: niente nero sotto il tramonto */
+  .sunset { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .sunset .contact { padding-bottom: 0; }
+  .foot { padding-top: 14px; padding-bottom: 16px; }
+  /* in fondo la pagina si ferma: niente rimbalzo che mostra il nero sotto il tramonto */
+  :global(html), :global(body) { overscroll-behavior-y: none; }
+  .moreEnd { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  :global(.trace) { display: none; }
+  .barIn { height: 60px; }
+  .nav { display: none; }
+  .tabbar {
+    display: flex; justify-content: space-around; position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 4px; background: rgb(19 21 23 / 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--rule); border-radius: 14px; font-size: 0.8125rem; font-weight: 500;
+  }
+  .tabbar a { padding: 8px 6px; text-decoration: none; }
+  .tabbar a:active { color: var(--accent); }
+  .tabbar { transition: translate 0.4s var(--ease), opacity 0.4s var(--ease); }
+  .tabbar[data-hide] { translate: 0 140%; opacity: 0; pointer-events: none; }
+
+  /* hero: nome, ruolo, una frase, il CV. L'oscilloscopio resta, più basso */
+  .cta :global(.link) { display: none; }
+  .hero { gap: 32px; min-height: 0; padding-bottom: 24px; }
+  .scopeBox { aspect-ratio: 16 / 10; }
+
+  /* puntini sotto le file da sfogliare */
+  .dots { display: flex; justify-content: center; gap: 7px; margin: 16px 0 28px; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-35); transition: width 0.3s var(--ease), background 0.3s; }
+  .dots i[data-on] { width: 18px; background: var(--accent); }
+
+  /* Work: niente carte grandi in faccia. Un elenco compatto: miniatura, numero, titolo, due righe */
+  .work { padding-top: 88px; }
+  .work .dots { display: none; }
+  .deck { display: grid; margin-top: 20px; border-top: 1px solid var(--rule); }
+  .deck .pair { display: contents; }
+  .deck .wide, .deck .pairItem {
+    display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto; gap: 14px; align-items: center;
+    margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid var(--rule); background: none;
+  }
+  .deck .wide::before, .deck .pairItem::before { display: none; }
+  .deck .wideMedia, .deck .pairItem > .frame { width: 92px; height: 70px; padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); place-items: start; }
+  .deck .wideMedia .frame { width: 92px; height: 70px; border: 0; }
+  .deck .frame { max-width: none !important; aspect-ratio: auto !important; }
+  .deck .frame video, .deck .frame img { object-fit: cover; object-position: top left; }
+  .deck .wideMedia > div:not(.frame) { width: 380px; height: auto; transform: scale(0.242); transform-origin: top left; }
+  .deck .wideText, .deck .pairText { padding: 0; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+  .deck .titleBox { gap: 2px; }
+  .deck .idx { font-size: 0.6875rem; }
+  .deck .idx i { display: none; }
+  .deck .h3big, .deck .h3 { font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.02em; font-stretch: 100%; }
+  .deck .textCol { gap: 4px; }
+  .deck .body { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.85rem; line-height: 1.4; }
+  .deck .stack { display: none; }
+  .deck .note { font-size: 0.8125rem; color: var(--ink-35); }
+  .deck .textCol :global(.link) { font-size: 0.8125rem; width: fit-content; }
+
+  /* i progetti minori sul telefono non servono: resta il bottone verso Side projects */
+  .moreTitle, .grid { display: none; }
+  .offLink { margin-top: 36px; }
+
+  /* about: foto più piccola, due frasi */
+  .about { padding-top: 96px; gap: 32px; }
+  .photo { max-width: 72%; }
+  .aboutBody p:last-child { display: none; }
+
+  /* side projects */
+  .heroRow { flex-direction: column; align-items: stretch; gap: 28px; }
+  .offBoard { display: block; width: 100%; height: auto; }
+  .step span { display: none; }
+  /* niente linee di sfondo: sezioni pulite, separate da un trattino corto al centro */
+  .backLines { display: none; }
+  .step { margin-top: 96px; position: relative; }
+  .step::before { content: ""; position: absolute; left: 50%; top: -50px; width: 28px; height: 2px; translate: -50% 0; background: var(--ink-35); }
+  .pageHero::before { background: radial-gradient(80% 45% at 70% 78%, rgb(70 105 200 / 0.2), transparent 72%), radial-gradient(60% 40% at 15% 22%, rgb(60 85 170 / 0.1), transparent 70%); }
+  .repoRow .cardText { display: none; }
+  .repoRow .repoGrid { grid-auto-columns: 40vw; row-gap: 18px; column-gap: 12px; }
+  .repoRow .cardTitle { font-size: 0.875rem; }
+  .subHead .headNote { display: none; }
+  .courses, .shelf {
+    display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter); scroll-padding-left: var(--gutter);
+  }
+  .courses::-webkit-scrollbar, .shelf::-webkit-scrollbar { display: none; }
+  .courses li { flex: 0 0 58%; scroll-snap-align: start; }
+  .courses .courseName { font-size: 0.9375rem; }
+  .courses .listText { display: none; }
+  .shelf { align-items: start; }
+  .shelf li { flex: 0 0 32%; scroll-snap-align: start; }
+}
