@@ -133,6 +133,7 @@ export const smallRepos: { title: string; text: string; url?: string; image?: st
   { title: "Wanderlust", text: "A fridge magnet opens a trip map; photos are encrypted in the browser.", url: gh("stekblog/wanderlust"), image: asset("/img/repos/wanderlust.webp"), fit: "contain" },
   { title: "OpenGym", text: "Gym tracker PWA with an AI coach, which I use every day.", url: gh("stekblog/opengym_my_version"), image: asset("/img/repos/opengym.webp"), fit: "icon" },
   { title: "Anello", text: "macOS menu on any file: archive, send, convert.", url: gh("stekblog/anello"), image: asset("/img/repos/anello-icon.webp"), fit: "icon" },
+  { title: "Leggio", text: "Markdown reader for Mac, Windows and Linux: edit in place like Obsidian, ask an AI about the open file.", url: gh("stekblog/leggio"), image: asset("/img/repos/leggio-icon.webp"), fit: "icon" },
   { title: "Windows tools for a business", text: "Order import and delivery planning, next to a legacy .NET and SQL Server system it never touches.", flow: true, tag: "In use since 2026" },
   { title: "Obfuscation vs LLMs", text: "Tigress obfuscation on coreutils and classic algorithms, then LLMs as reverse engineers.", image: asset("/img/repos/obfuscation.svg"), fit: "contain" },
   { title: "Memory bugs in C", text: "Five out-of-bounds writes (CWE-787), vulnerable and fixed, caught with AddressSanitizer.", image: asset("/img/repos/asan.svg"), fit: "contain" },
