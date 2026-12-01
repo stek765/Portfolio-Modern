@@ -337,3 +337,12 @@ a.expMedia:hover img { transform: scale(1.03); }
   .wipe { clip-path: none; } .wipe::after { display: none; }
   .titleBox, .textCol > * { opacity: 1; translate: none; }
 }
+
+/* ---------- Off the board: linee verticali di sfondo, a tutta larghezza, dietro al contenuto ---------- */
+.otherPage { isolation: isolate; }
+.backLines {
+  position: absolute; z-index: -1; top: 0; height: 100%; left: calc(50% - 50vw); width: 100vw;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+}
+.backLines path { fill: none; stroke: rgb(242 242 242 / 0.07); stroke-width: 1; vector-effect: non-scaling-stroke; }

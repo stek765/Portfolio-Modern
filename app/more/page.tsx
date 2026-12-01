@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import Guide from "@/components/Guide";
+import BackLines from "@/components/BackLines";
 import Header from "@/components/Header";
 import Contact from "@/components/Contact";
 import ToolsFlow from "@/components/ToolsFlow";
@@ -25,6 +26,7 @@ export default function More() {
         </section>
 
         <section className={`wrap ${s.otherPage}`}>
+          <BackLines className={s.backLines} />
           <Guide from="[data-lead]" />
           <p className={s.step} data-step data-reveal><b>01</b><strong>In use</strong><span>tools and a blog that run every day</span></p>
           <div className={s.exp2} data-chapter="Off the board">
