@@ -11,7 +11,7 @@
   transform: translateX(calc(var(--p) * 46%)); transition: transform 0.15s linear;
 }
 /* il disco è l'interno del vinile v9: solchi fatti di persone, la Terra come etichetta */
-.vinyl { position: absolute; inset: 0; border-radius: 50%; background: #09090a center / cover; animation: spin 4.5s linear infinite; }
+.vinyl { position: absolute; inset: 0; border-radius: 50%; background: #09090a center / cover; animation: spin 20s linear infinite; /* lento: i solchi di persone che girano veloci danno la nausea */ }
 
 .kicker { font-size: var(--t-small); color: var(--ink-60); margin: 0 0 10px; }
 .title { font-family: var(--f-display); font-size: clamp(3rem, 6vw, 5.6rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 22px; }
