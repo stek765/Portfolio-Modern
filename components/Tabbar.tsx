@@ -7,7 +7,9 @@ import s from "@/app/page.module.css";
 
 export default function Tabbar() {
   const [hide, setHide] = useState(false);
+  const [here, setHere] = useState(false);
   useEffect(() => {
+    setHere(location.pathname.includes("/more"));
     const end = document.querySelector<HTMLElement>("[data-end-title]");
     if (!end) return;
     let raf = 0;
@@ -21,7 +23,7 @@ export default function Tabbar() {
       <a href={asset("/#work")}>Work</a>
       <a href={asset("/#about")}>About</a>
       <a href={asset("/#contact")}>Contact</a>
-      <a href={asset("/more/")} className={s.navSide}>Side projects</a>
+      <a href={asset("/more/")} className={s.navSide} aria-current={here ? "page" : undefined}>Side projects</a>
     </nav>
   );
 }

@@ -6,8 +6,10 @@
 .nav { display: flex; gap: 30px; color: var(--ink); font-weight: 500; padding: 9px 18px; background: rgb(19 21 23 / 0.6); border: 1px solid var(--rule); backdrop-filter: blur(10px); }
 .nav a { text-decoration: none; transition: color var(--d-base); }
 .nav a:hover { color: var(--accent); }
-/* Side projects è un'altra pagina: ultima voce, in giallo */
-.navSide { color: var(--accent); font-weight: 600; }
+/* Side projects è un'altra pagina: ultima voce, bianca come le altre con una freccina gialla;
+   gialla tutta solo quando ci sei dentro (il giallo nel menu vuol dire "sei qui") */
+.navSide::after { content: "↗"; margin-left: 4px; font-size: 0.85em; color: var(--accent); }
+.navSide[aria-current="page"] { color: var(--accent); }
 /* "back to" scritto a mano accanto a Work: dritto, una lettera alla volta, poi una freccina che si disegna verso Work */
 .backTo { position: relative; }
 .backWord { position: absolute; right: calc(100% + 30px); top: 50%; translate: 0 -54%; display: flex; align-items: center; gap: 2px; pointer-events: none;

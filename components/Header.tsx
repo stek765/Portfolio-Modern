@@ -21,7 +21,7 @@ export default function Header({ back = false }: { back?: boolean }) {
           </a>
           <a href={asset("/#about")}>About</a>
           <a href={asset("/#contact")}>Contact</a>
-          <a href={asset("/more/")} className={s.navSide}>Side projects</a>
+          <a href={asset("/more/")} className={s.navSide} aria-current={back ? "page" : undefined}>Side projects</a>
         </nav>
       </div>
       <Tabbar />
