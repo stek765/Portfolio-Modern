@@ -19,7 +19,7 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
   }
   return (
     <div className={s.sunset}>
-      <section id="contact" className={`wrap ${s.contact}`} data-chapter="Contact">
+      <section className={`wrap ${s.contact}`} data-chapter="Contact">
         <div className={s.contactText}>
           <h2 className={s.closing} data-reveal data-end-title>Looking for firmware and embedded security work after graduation in 2027.</h2>
           <div className={s.contactRow} data-reveal>
@@ -35,6 +35,8 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
         <span>{me.name}</span>
         <span>Italy</span>
       </footer>
+      {/* "Contact" porta qui, in fondo: il tramonto si vede finito, col sole già sceso nel disegno */}
+      <span id="contact" aria-hidden="true" />
     </div>
   );
 }

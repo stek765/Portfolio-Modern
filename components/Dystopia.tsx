@@ -1,5 +1,5 @@
 "use client";
-// Dystopia (copertina v9 approvata): il vinile esce dalla copertina e gira; lo scroll sposta appena il disco.
+// Dystopia (copertina v9 approvata): mentre scorri il vinile esce piano dalla copertina, girando.
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/content";
 import s from "./Dystopia.module.css";
@@ -15,6 +15,8 @@ export default function Dystopia() {
         raf = 0;
         const r = el.getBoundingClientRect();
         el.style.setProperty("--d", (((r.top + r.height / 2) - innerHeight / 2) / innerHeight).toFixed(3));
+        // --p: quanto è uscito il disco. 0 quando l'album entra dal basso, 1 quando la sua cima è a un terzo dello schermo
+        el.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.67))).toFixed(3));
       });
     };
     on();

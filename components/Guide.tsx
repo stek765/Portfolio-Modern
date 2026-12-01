@@ -38,6 +38,11 @@ export default function Guide({ from }: { from: string }) {
     addEventListener("scroll", on, { passive: true });
     return () => { clearTimeout(late); ro.disconnect(); removeEventListener("scroll", on); };
   }, [from]);
+  const go = (y: number) => {
+    const host = ref.current!.parentElement!;
+    let top = 0; for (let e: HTMLElement | null = host; e; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
+    scrollTo({ top: top + y - innerHeight * 0.25, behavior: "smooth" });
+  };
   return (
     <svg ref={ref} className={s.guide} style={g ? { height: g.h } : undefined} aria-hidden="true">
       {g && (
@@ -45,6 +50,8 @@ export default function Guide({ from }: { from: string }) {
           <line x1={g.x} x2={g.x} y1={g.y0} y2={g.nodes[g.nodes.length - 1]} className={s.guideBase} />
           <line x1={g.x} x2={g.x} y1={g.y0} y2={g.nodes[g.nodes.length - 1]} className={s.guideDraw} />
           {g.nodes.map((y, i) => <circle key={i} cx={g.x} cy={y} r={5} className={s.guideNode} />)}
+          {/* zone cliccabili più larghe del filo: portano alla tappa */}
+          {g.nodes.map((y, i) => <rect key={`h${i}`} x={g.x - 14} y={y - 14} width={28} height={28} className={s.guideHit} onClick={() => go(y)} />)}
         </>
       )}
     </svg>

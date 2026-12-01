@@ -76,7 +76,7 @@ export default function Quotes() {
       // la corsa: da frase a metà schermo (s0) a sole del canvas al 60% dello schermo, o fine pagina (s1)
       const sunPageY = sy + cr.top + SUN.hz - SUN.lift;
       const s0 = sy + tr.top + tr.height / 2 - vh * 0.5;
-      const s1 = Math.min(sunPageY - vh * 0.6, maxS);
+      const s1 = Math.min(sunPageY - vh * 0.6, maxS - 90); // finisce un po' prima del fondo: arrivando con "Contact" è già tramontato
       const p = clamp((sy - s0) / Math.max(1, s1 - s0));
       const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
 
@@ -100,7 +100,7 @@ export default function Quotes() {
       const hand = clamp((p - 0.94) / 0.06);
 
       const h = Math.round(cr.bottom - sr.top);
-      if (h !== layerH) { layerH = h; layerRef.current!.style.height = `${h}px`; }
+      if (Math.abs(h - layerH) > 2) { layerH = h; layerRef.current!.style.height = `${h}px`; } // soglia: niente ritocchi da mezzo pixel
       sun.style.translate = `${x}px ${y}px`;
       sun.style.setProperty("--e", e.toFixed(3));
       sun.style.setProperty("--a", (1 - hand).toFixed(3));
@@ -111,10 +111,31 @@ export default function Quotes() {
     const re = () => { measure(); onScroll(); };
     re();
     const late = setTimeout(re, 1500);
+    // "Contact" porta in fondo alla pagina: col link dal menu e arrivando da un'altra pagina con #contact.
+    // La pagina si allunga mentre caricano font e immagini, quindi si riprova finché il fondo non è fermo.
+    let stop = false; // se scorri tu, smette di riportarti in fondo
+    const mine = () => { stop = true; };
+    addEventListener("wheel", mine, { passive: true }); addEventListener("touchstart", mine, { passive: true }); addEventListener("keydown", mine);
+    const toEnd = (smooth: boolean) => {
+      let last = -1, n = 0; stop = false;
+      const go = () => {
+        if (stop) return;
+        const end = document.documentElement.scrollHeight - innerHeight;
+        scrollTo({ top: end, behavior: smooth && n === 0 ? "smooth" : "auto" });
+        if (n++ < 14) { last = end; setTimeout(go, smooth && n === 1 ? 1200 : 300); }
+      };
+      go();
+    };
+    if (location.hash === "#contact") toEnd(false);
+    const click = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a[href$="#contact"]');
+      if (a) { e.preventDefault(); history.replaceState(null, "", "#contact"); toEnd(true); }
+    };
+    document.addEventListener("click", click);
     addEventListener("scroll", onScroll, { passive: true });
     const ro = new ResizeObserver(re); ro.observe(document.body);
     addEventListener("resize", re);
-    return () => { io.disconnect(); clearTimeout(late); removeEventListener("scroll", onScroll); removeEventListener("resize", re); ro.disconnect(); };
+    return () => { io.disconnect(); clearTimeout(late); document.removeEventListener("click", click); removeEventListener("wheel", mine); removeEventListener("touchstart", mine); removeEventListener("keydown", mine); removeEventListener("scroll", onScroll); removeEventListener("resize", re); ro.disconnect(); };
   }, []);
 
   return (

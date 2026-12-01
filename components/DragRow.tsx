@@ -8,7 +8,7 @@ export default function DragRow({ className, children }: { className: string; ch
   useEffect(() => {
     const el = ref.current!;
     let drag: { x: number; left: number; moved: boolean } | null = null;
-    const down = (e: PointerEvent) => { if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, left: el.scrollLeft, moved: false }; };
+    const down = (e: PointerEvent) => { if (e.pointerType === "mouse" && e.button === 0 && getComputedStyle(el).overflowX !== "hidden") drag = { x: e.clientX, left: el.scrollLeft, moved: false }; };
     const move = (e: PointerEvent) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;

@@ -4,7 +4,7 @@ const gh = (p: string) => `https://github.com/${p}`;
 export const asset = (p: string) => `${base}${p}`;
 
 export type Media =
-  | { kind: "video"; src: string; poster: string; w: number; h: number }
+  | { kind: "video"; src: string; poster: string; w: number; h: number; chapters?: [number, string][] }
   | { kind: "image"; src: string; w: number; h: number }
   | { kind: "can" };
 
@@ -27,7 +27,8 @@ export const featured: Work[] = [
     text: "A console that gives each IoT board its identity before it ships: a MAC address from a managed pool, MQTT credentials, a mutual TLS certificate, and a way to revoke it later.",
     stack: ["MQTT", "X.509", "mTLS"],
     image: "",
-    media: { kind: "video", src: asset("/vid/vt100.mp4"), poster: asset("/img/vt100-poster.webp"), w: 860, h: 436 },
+    media: { kind: "video", src: asset("/vid/vt100-v3.mp4"), poster: asset("/img/vt100-poster-v3.webp"), w: 1600, h: 950,
+      chapters: [[0, "Model"], [12, "Units"], [26, "MAC pool"], [42, "MQTT"], [58, "Revoke"]] },
     note: "Internship at VT100. Private repository.",
   },
   {
@@ -56,15 +57,11 @@ export const featured: Work[] = [
   },
 ];
 
-export const more: Work[] = [
-  { title: "PGP implementation", text: "Email with confidentiality, integrity and authenticity, on the PGP scheme.", stack: ["Python"], image: asset("/img/pgp.webp"), url: gh("stek765/PGP-implementation") },
-  { title: "Visual Cryptography", text: "An image split into two random shares that show the original only when overlaid.", stack: ["Python"], image: asset("/img/visual-crypto.webp"), url: gh("stek765/visual-cryptography") },
-  { title: "FirmBox Gateway", text: "STM32 sensors to MQTT, with a Flask dashboard for live monitoring.", stack: ["STM32", "MQTT", "Python"], image: asset("/img/firmbox.webp"), url: gh("stek765/FirmBox-Gateway") },
-  { title: "OneBox", text: "macOS menu bar app with six messaging apps in one panel and regex filters on notifications.", stack: ["JavaScript", "macOS"], image: asset("/img/onebox.webp"), url: gh("stek765/OneBox"), fit: "contain" },
-];
+
 
 // Percorso: è una sequenza vera, in ordine di tempo.
 export const path = [
+  { when: "Sep 2020 – Sep 2025", what: "BSc in Computer Science, University of Verona", detail: "Thesis: a web app split into microservices behind a reverse proxy." },
   { when: "Oct 2025 – Jan 2026", what: "Internship at VT100", detail: "Provisioning console for IoT boards: identity, certificates, revocation." },
   { when: "Mar – Oct 2026", what: "Firmware developer at Edalab", detail: "C on custom boards, FreeRTOS on ESP32 and STM32." },
   { when: "From Mar 2027", what: "MSc thesis with Brightsight", detail: "The EU Cyber Resilience Act and the Radio Equipment Directive." },
@@ -139,10 +136,53 @@ export const smallRepos: { title: string; text: string; url?: string; image?: st
   { title: "Windows tools for a business", text: "Order import and delivery planning, next to a legacy .NET and SQL Server system it never touches.", flow: true, tag: "In use since 2026" },
   { title: "Obfuscation vs LLMs", text: "Tigress obfuscation on coreutils and classic algorithms, then LLMs as reverse engineers.", image: asset("/img/repos/obfuscation.svg"), fit: "contain" },
   { title: "Memory bugs in C", text: "Five out-of-bounds writes (CWE-787), vulnerable and fixed, caught with AddressSanitizer.", image: asset("/img/repos/asan.svg"), fit: "contain" },
+  { title: "PGP implementation", text: "Email with confidentiality, integrity and authenticity, on the PGP scheme.", url: gh("stek765/PGP-implementation"), image: asset("/img/pgp.webp") },
+  { title: "Visual Cryptography", text: "An image split into two random shares that show the original only when overlaid.", url: gh("stek765/visual-cryptography"), image: asset("/img/visual-crypto.webp") },
+  { title: "FirmBox Gateway", text: "STM32 sensors to MQTT, with a Flask dashboard for live monitoring.", url: gh("stek765/FirmBox-Gateway"), image: asset("/img/firmbox.webp") },
+  { title: "OneBox", text: "macOS menu bar app with six messaging apps in one panel and regex filters on notifications.", url: gh("stek765/OneBox"), image: asset("/img/onebox.webp"), fit: "icon" },
   { title: "File Zen", text: "macOS app that tidies a folder by your rules or by guessing the topic, with a before and after preview.", image: asset("/img/repos/filezen.webp") },
   { title: "Temperature Tracker on Ethereum", text: "Solidity contract for authorized IoT sensor readings.", url: gh("stek765/Temperature-Tracker-on-Ethereum"), image: asset("/img/repos/temperature.svg"), fit: "light" },
   { title: "Shared KB for lectures", text: "Lecture recordings into structured Obsidian notes you can query.", url: gh("stek765/Shared-KB-for-LLM-audio-Recordings"), image: asset("/img/repos/sharedkb.svg"), fit: "contain" },
   { title: "winnow", text: "Reads the Instagram posts you save, checks each repo or model at the source, and keeps only what fits a profile you write.", url: gh("stekblog/winnow"), image: asset("/img/winnow.webp"), fit: "icon" },
   { title: "Wi-Fi Printers", text: "Flask and CUPS on a Raspberry Pi for legacy printers.", url: gh("stek765/Adding-Wi-Fi-to-Printers"), image: asset("/img/repos/printers.webp"), fit: "contain" },
   { title: "Genetic algorithm, visual", text: "A genetic algorithm you can watch, used to optimize a search such as coverage tests.", image: asset("/img/repos/genetic.svg"), fit: "contain" },
+];
+
+// "More projects" in home: un mazzo di carte per ogni sezione di Side projects; ogni mazzo porta alla sua sezione
+type StackCard = { title: string; image: string; fit?: "contain" };
+export const stacks: { kind: string; count: string; to: string; book?: boolean; cards: StackCard[] }[] = [
+  { kind: "Code", count: `${smallRepos.length} repos`, to: asset("/more/#code"), cards: [
+    { title: "PGP implementation", image: asset("/img/pgp.webp") },
+    { title: "File Zen", image: asset("/img/repos/filezen.webp") },
+    { title: "Visual Cryptography", image: asset("/img/visual-crypto.webp") },
+    { title: "Memory bugs in C", image: asset("/img/repos/asan.svg") },
+    { title: "FirmBox Gateway", image: asset("/img/firmbox.webp") },
+  ] },
+  { kind: "Websites", count: `${sites.filter((w) => w.url).length} sites online`, to: asset("/more/#websites"), cards: [
+    { title: "Mixed by Diezus", image: asset("/img/sites/diezus.webp") },
+    { title: "Malga Campegno", image: asset("/img/sites/malga.webp") },
+    { title: "Volo", image: asset("/img/sites/volo.webp") },
+    { title: "NFC menu", image: asset("/img/sites/nfc.webp") },
+    { title: "Cinematic scroll", image: asset("/img/sites/cinematic.webp") },
+  ] },
+  { kind: "Templates", count: `${sites.filter((w) => !w.url).length} site templates`, to: asset("/more/#websites"), cards: [
+    { title: "Ossidiana", image: asset("/img/sites/ossidiana.webp") },
+    { title: "Osteria Fiora", image: asset("/img/sites/fiora.webp") },
+    { title: "Torre Lume", image: asset("/img/sites/torre-lume.webp") },
+    { title: "Ottava Uno", image: asset("/img/sites/ottava.webp") },
+    { title: "Pala", image: asset("/img/sites/pala.webp") },
+  ] },
+  { kind: "University", count: `${courses.length} courses, notes public`, to: asset("/more/#study"), cards: [
+    { title: "Cryptography and Network Security", image: asset("/img/courses/crypto-flow.webp") },
+    { title: "Network Basics", image: asset("/img/courses/ipsec.webp") },
+    { title: "Signals and Image Processing", image: asset("/img/courses/signals.webp") },
+    { title: "Operating Systems", image: asset("/img/courses/os-rings.svg") },
+  ] },
+  { kind: "Books", count: `${books.length} books, notes on each`, to: asset("/more/#books"), book: true, cards: [
+    { title: "Practical Electronics for Inventors", image: asset("/img/books/electronics.webp") },
+    { title: "The C Programming Language", image: asset("/img/books/c.webp") },
+    { title: "The C++ Programming Language", image: asset("/img/books/cpp.webp") },
+    { title: "The Rust Programming Language", image: asset("/img/books/rust.webp") },
+    { title: "Hacking: The Art of Exploitation", image: asset("/img/books/hacking.webp") },
+  ] },
 ];

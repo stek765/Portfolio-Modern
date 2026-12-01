@@ -5,8 +5,11 @@ import Quotes from "@/components/Quotes";
 import Trace from "@/components/Trace";
 import Header from "@/components/Header";
 import Contact from "@/components/Contact";
-import { featured, more, me, path, asset, type Work } from "@/lib/content";
+import { featured, me, path, asset, type Work } from "@/lib/content";
+import Stacks from "@/components/Stacks";
 import SwipeDots from "@/components/SwipeDots";
+import VtStory from "@/components/VtStory";
+import ChapterBar from "@/components/ChapterBar";
 import PixelGuy from "@/components/PixelGuy";
 import s from "./page.module.css";
 
@@ -23,7 +26,7 @@ function Media({ w }: { w: Work }) {
   const m = w.media!;
   if (m.kind === "can") return <CanDemo />;
   const style = { aspectRatio: `${m.w} / ${m.h}`, maxWidth: m.w } as React.CSSProperties;
-  return (
+  const frame = (
     <div className={s.frame} style={style}>
       {m.kind === "video" ? (
         <video src={m.src} poster={m.poster} autoPlay muted loop playsInline preload="metadata" aria-label={`${w.title} recording`} />
@@ -32,6 +35,9 @@ function Media({ w }: { w: Work }) {
       )}
     </div>
   );
+  // un video con i capitoli ha sotto la sua barra: a che punto è, e da dove parte
+  if (m.kind === "video" && m.chapters) return <div className={s.withChapters}>{frame}<ChapterBar chapters={m.chapters} /></div>;
+  return frame;
 }
 
 const Text = ({ w, n, big = false }: { w: Work; n: number; big?: boolean }) => (
@@ -92,7 +98,7 @@ export default function Home() {
             <div className={s.deck} id="work-deck">
             {/* largo */}
             <article className={s.wide} data-reveal>
-              <div className={s.wideMedia}><Media w={vt100} /></div>
+              <div className={s.wideMedia}><div className={s.vtGrid}><Media w={vt100} /><VtStory /></div></div>
               <Text w={vt100} n={1} big />
             </article>
 
@@ -115,27 +121,16 @@ export default function Home() {
             <SwipeDots target="work-deck" count={4} />
 
             <h3 className={s.moreTitle} data-reveal>More projects</h3>
-            <ul className={s.grid}>
-              {more.map((w, i) => (
-                <li key={w.title} className={s.card} data-reveal style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
-                  <a href={w.url} target="_blank" rel="noreferrer" className={s.cardLink}>
-                    <div className={`${s.thumb} ${w.fit === "contain" ? s.contain : ""}`}><img src={w.image} alt="" loading="lazy" /></div>
-                    <span className={s.cardTitle}>{w.title}</span>
-                    <span className={s.cardText}>{w.text}</span>
-                    <span className={s.stack}>{w.stack.join("  /  ")}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {/* subito sotto ai progetti minori: chi vuole vederne altri trova la porta lì */}
-            <a className={s.offLink} href={asset("/more/")} data-reveal>All my side projects</a>
+            {/* anteprima di Side projects: un mazzo per sezione */}
+            <div data-reveal><Stacks /></div>
+            <div className={s.offRow} data-reveal><a className="btn" href={asset("/more/")} data-side-link>All my side projects</a></div>
           </div>
         </section>
 
         <section id="about" className={`wrap ${s.about}`} data-chapter="About">
           <figure className={s.photo} data-reveal>
             <span className={s.photoFrame} aria-hidden="true" />
-            <img src={asset("/img/me-party.webp")} alt="Stefano Zanolli at a party" loading="lazy" />
+            <img src={asset("/img/me.webp")} alt="Stefano Zanolli taking a photo in the street" loading="lazy" />
             <span className={s.photoLight} aria-hidden="true" />
           </figure>
           <div className={s.aboutText} data-reveal>
@@ -157,7 +152,7 @@ export default function Home() {
           <ol className={s.path}>
             <li className={s.now} aria-hidden="true"><PixelGuy mode="lantern" /><span>Now</span></li>
             {path.map((p, i) => (
-              <li key={p.what} className={s.stop} data-reveal data-future={i >= 2 || undefined} style={{ transitionDelay: `${i * 90}ms` }}>
+              <li key={p.what} className={s.stop} data-reveal data-future={i >= 3 || undefined} style={{ transitionDelay: `${i * 90}ms` }}>
                 <span className={s.when}>{p.when}</span>
                 <span className={s.what}>{p.what}</span>
                 <span className={s.detail}>{p.detail}</span>

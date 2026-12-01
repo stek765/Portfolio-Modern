@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--base); color: var(--ink); scroll-behavior: smooth; }
+html { background: var(--base); color: var(--ink); scroll-behavior: smooth; overflow-anchor: none; } /* niente ancoraggio dello scroll: con il sole che cambia misure a ogni frame, su Mac faceva scattare la pagina da ferma */
 main { overflow-x: clip; } /* il disco di Dystopia e il fumo sbordano: sul telefono allargavano la pagina */
 body { overflow-x: clip;
   margin: 0; font-family: var(--f-text); font-size: var(--t-body); line-height: 1.55; letter-spacing: -0.012em;
@@ -66,7 +66,26 @@ img { display: block; max-width: 100%; }
 }
 
 /* Traccia di avanzamento sul bordo sinistro */
-.trace { position: fixed; left: max(6px, calc((100vw - 1320px) / 2 - 26px)); top: 96px; bottom: 32px; width: 1px; background: var(--rule); z-index: 9; pointer-events: none; }
+.trace { position: fixed; left: max(6px, calc((100vw - 1320px) / 2 - 26px)); top: 96px; bottom: 32px; width: 1px; background: var(--rule); z-index: 9; cursor: pointer; }
+/* punto giallo verso Side projects: pulsa piano, al passaggio mostra il nome */
+.trace .trace-side { left: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); translate: 0 -50%; z-index: 2;
+  box-shadow: 0 0 0 4px rgb(255 204 0 / 0.16), 0 0 14px rgb(255 204 0 / 0.55); animation: sideBeat 2.4s ease-in-out infinite; transition: scale 0.3s var(--ease); cursor: pointer; }
+/* l'etichetta: a sinistra della linea, in verticale su fondo giallo, compare subito */
+.trace .trace-side::before { content: ""; position: absolute; inset: -14px; }
+.trace .trace-side em { position: absolute; right: 16px; top: 50%; translate: 6px -50%; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap;
+  font-style: normal; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  padding: 7px 3px; border: 1px solid rgb(255 204 0 / 0.35); border-radius: 3px; background: rgb(11 12 13 / 0.85);
+  opacity: 0; transition: opacity 0.35s ease 0.06s, translate 0.45s var(--ease) 0.06s; pointer-events: none; }
+.trace .trace-side:hover { scale: 1.15; }
+.trace .trace-side:hover em { opacity: 1; translate: 0 -50%; }
+/* su schermi stretti a sinistra non c'è spazio: l'etichetta va a destra */
+@media (max-width: 1400px) { .trace .trace-side em { right: auto; left: 15px; translate: -4px -50%; } .trace .trace-side:hover em { translate: 0 -50%; } }
+@keyframes sideBeat { 50% { box-shadow: 0 0 0 8px rgb(255 204 0 / 0.08), 0 0 22px rgb(255 204 0 / 0.7); } }
+/* il bottone "premuto" dal punto giallo */
+[data-side-link][data-press] { animation: press 0.5s var(--ease) both; }
+@keyframes press { 40% { transform: scale(0.94); box-shadow: 0 0 0 10px rgb(255 204 0 / 0.25); } 100% { transform: scale(1); box-shadow: 0 0 0 18px rgb(255 204 0 / 0); } }
+/* zona cliccabile più larga della linea da 1 px */
+.trace::after { content: ""; position: absolute; top: 0; bottom: 0; left: -12px; width: 25px; }
 .trace::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--p, 0) * 100%); background: var(--ink-35); }
 .trace i { position: absolute; left: -3px; width: 7px; height: 1px; background: var(--ink-35); }
 .trace span { position: absolute; left: -3px; top: calc(var(--p, 0) * 100%); width: 7px; height: 7px; background: var(--accent); translate: 0 -50%; box-shadow: 0 0 12px rgb(255 204 0 / 0.6); }

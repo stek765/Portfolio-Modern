@@ -20,8 +20,8 @@ export default function Tabbar() {
     <nav className={s.tabbar} aria-label="Sections" data-hide={hide || undefined}>
       <a href={asset("/#work")}>Work</a>
       <a href={asset("/#about")}>About</a>
-      <a href={asset("/more/")}>Side projects</a>
       <a href={asset("/#contact")}>Contact</a>
+      <a href={asset("/more/")} className={s.navSide}>Side projects</a>
     </nav>
   );
 }

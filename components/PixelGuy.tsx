@@ -25,6 +25,8 @@ export const IDEAS = [
   [".....###.", "....####.", "....#..#.", "....#..#.", "....#..#.", ".###...#.", "####..##.", "####.###.", ".##..##.."],
   ["#########", "#ooooooo#", "#o#oo#oo#", "#ooo#ooo#", "#ooooooo#", "#########", "...###...", "..#####..", "........."],
   ["...###...", "..#ooo#..", ".#ooooo#.", ".#ooooo#.", ".#ooooo#.", "..#ooo#..", "...###...", "...###...", "....#...."],
+  // l'ultima idea che rincorre: una casetta
+  ["....#....", "...###...", "..#ooo#..", ".#ooooo#.", "#########", ".#ooooo#.", ".#o##oo#.", ".#o##oo#.", ".#######."],
 ];
 
 export function sprite(ctx: CanvasRenderingContext2D, rows: string[], x: number, y: number, pal: (ch: string) => string | null) {

@@ -28,9 +28,11 @@ export default function SitesRail() {
     // pos tiene i decimali: lo scrollLeft del browser si arrotonda al pixel, e rileggerlo a ogni frame
     // farebbe andare la fila più veloce del previsto. Si riallinea solo quando la sposta l'utente.
     const wrap = () => {
-      const h = el.scrollWidth / 2;
+      // si tiene la posizione in una fascia [q, q + metà) con spazio da tutte e due le parti:
+      // così si può scorrere all'infinito sia a destra sia a sinistra
+      const h = el.scrollWidth / 2, q = Math.max(1, (h - el.clientWidth) / 2);
       if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
-      if (pos >= h) pos -= h; else if (pos <= 0) pos += h;
+      if (pos >= q + h) pos -= h; else if (pos < q) pos += h;
       if (Math.abs(el.scrollLeft - pos) > 1) el.scrollLeft = pos;
     };
     const tick = (t: number) => {
@@ -55,6 +57,8 @@ export default function SitesRail() {
     el.addEventListener("pointerenter", enter); el.addEventListener("pointerleave", leave);
     el.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up);
     el.addEventListener("dragstart", noImgDrag);
+    // si parte dalla seconda copia: identica alla prima, ma con tutta la prima a disposizione verso sinistra
+    pos = el.scrollWidth / 2; el.scrollLeft = pos;
     if (!still) raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
