@@ -71,14 +71,14 @@ export default function Dystopia() {
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
   }, []);
-  const cover = asset("/img/dystopia.webp");
+  const cover = asset("/img/dystopia.webp"), label = asset("/img/dystopia-label.webp");
   return (
     <article ref={ref} className={s.album} data-chapter="Music">
       <div className={s.stage} data-reveal>
         <Smoke className={s.back} count={12} big={130} />
         <div className={s.record}>
-          <div className={s.disc}><span className={s.label} style={{ backgroundImage: `url(${cover})` }} /></div>
-          <img className={s.sleeve} src={cover} alt="Dystopia album cover: a man in front of a giant eye over a ruined city" loading="lazy" />
+          <div className={s.disc}><span className={s.label} style={{ backgroundImage: `url(${label})` }} /></div>
+          <img className={s.sleeve} src={cover} alt="Dystopia album cover: a ring of people on their phones around a planet, one of them walking away" loading="lazy" />
         </div>
         <Smoke className={s.front} count={5} big={200} />
       </div>

@@ -1,6 +1,8 @@
 import Reveal from "@/components/Reveal";
 import Guide from "@/components/Guide";
 import BackLines from "@/components/BackLines";
+import NightDesk from "@/components/NightDesk";
+import GoingHome from "@/components/GoingHome";
 import Header from "@/components/Header";
 import Contact from "@/components/Contact";
 import ToolsFlow from "@/components/ToolsFlow";
@@ -10,8 +12,8 @@ import { blog, books, booksUrl, courses, coursesUrl, smallRepos } from "@/lib/co
 import s from "../page.module.css";
 
 export const metadata = {
-  title: "Off the board · Stefano Zanolli",
-  description: "Tools for a family business, the Stek Blog, websites, the album Dystopia, notes from books and university.",
+  title: "Side projects · Stefano Zanolli",
+  description: "Tools for a business, the Stek Blog, websites, the album Dystopia, notes from books and university.",
 };
 
 export default function More() {
@@ -21,20 +23,23 @@ export default function More() {
       <Header />
       <main>
         <section className={`wrap ${s.pageHero}`}>
-          <h1 className={s.pageTitle}>Off the board</h1>
-          <p className={s.pageLead} data-lead>What I build when I am not at a board: tools for a family business, a blog, websites, smaller repos, the notes I write while I learn, and an album.</p>
+          <h1 className={s.pageTitle}>Side projects</h1>
+          <div className={s.heroRow}>
+  <p className={s.pageLead} data-lead>What I build outside work: tools for a business, a blog, websites, smaller repos, the notes I write while I learn, and an album.</p>
+            <GoingHome />
+          </div>
         </section>
 
         <section className={`wrap ${s.otherPage}`}>
           <BackLines className={s.backLines} />
           <Guide from="[data-lead]" />
           <p className={s.step} data-step data-reveal><b>01</b><strong>In use</strong><span>tools and a blog that run every day</span></p>
-          <div className={s.exp2} data-chapter="Off the board">
+          <div className={s.exp2} data-chapter="Side projects">
             <article className={s.expCard} data-reveal>
               <div className={s.expMedia}><ToolsFlow /></div>
               <h3 className={`${s.h3} ${s.winTitle}`}>
                 <svg className={s.win} viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" /></svg>
-                Windows tools for a family business
+                Windows tools for a business
               </h3>
               <p className={s.body}>Order import and delivery planning, built next to a legacy .NET and SQL Server system without touching it. In use since 2026.</p>
             </article>
@@ -49,7 +54,7 @@ export default function More() {
             </article>
           </div>
 
-          <p className={s.step} data-step data-reveal><b>02</b><strong>Websites</strong><span>scroll sideways</span></p>
+          <p className={s.step} data-step data-reveal><b>02</b><strong>Websites</strong><span>sites and templates, hover to stop</span></p>
           <SitesRail />
 
           <p className={s.step} data-step data-reveal><b>03</b><strong>Code</strong><span>smaller repos, each card opens on GitHub</span></p>
@@ -87,10 +92,12 @@ export default function More() {
           <a className="link" href={coursesUrl} target="_blank" rel="noreferrer">Course notes on GitHub</a>
 
           <p className={s.step} data-step data-reveal><b>05</b><strong>Study</strong><span>notes from the books I learned from</span></p>
-          <h3 className={s.subTitle} data-reveal data-chapter="Notes">Notes from books</h3>
+          {/* la scenetta della scrivania di sera sta sopra la mensola dei libri: è lì che nascono gli appunti */}
+          <div className={s.booksHead} data-reveal><h3 className={s.subTitle} data-chapter="Notes">Notes from books</h3><NightDesk /></div>
           <ul className={s.shelf} data-reveal>
             {books.map((b) => (
-              <li key={b.what}>
+              <li key={b.what} className={b.now ? s.bookNow : undefined}>
+                {b.now && <em className={s.nowTag}>In progress</em>}
                 <a href={booksUrl} target="_blank" rel="noreferrer" className={s.book}>
                   <img src={b.cover} alt={`${b.from} cover`} loading="lazy" />
                 </a>

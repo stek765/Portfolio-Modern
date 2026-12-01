@@ -98,9 +98,18 @@ export const sites = [
   { title: "Volo", text: "Product site for a restaurant order-taking handheld I am designing on ESP32.", url: "https://volo-palmare.menu-reshape.workers.dev", image: asset("/img/sites/volo.webp") },
   { title: "NFC menu", text: "Demo of the NFC menu that runs in a paying restaurant: Cloudflare Worker, Supabase, React.", url: "https://nfc-menu-demo.menu-reshape.workers.dev", image: asset("/img/sites/nfc.webp") },
   { title: "Cinematic scroll", text: "A 240-frame image sequence driven by scroll, on canvas.", url: "https://cinematic-scroll.menu-reshape.workers.dev", image: asset("/img/sites/cinematic.webp") },
+  { title: "Fava", text: "Template for shops that sell products: a chocolate maker.", image: asset("/img/sites/fava.webp") },
+  { title: "Ossidiana", text: "Product template with a wall of niches: a perfume house.", image: asset("/img/sites/ossidiana.webp") },
+  { title: "Ottava Uno", text: "Product page with specs, chapters and a configurator: a home speaker.", image: asset("/img/sites/ottava.webp") },
+  { title: "Osteria Fiora", text: "Restaurant template: the home page is today's menu.", image: asset("/img/sites/fiora.webp") },
+  { title: "Osteria Brolo", text: "Template for osterie: a candlelit dinner in Verona.", image: asset("/img/sites/brolo.webp") },
+  { title: "Torre Lume", text: "Template for homes and B&Bs: pick a floor on the tower.", image: asset("/img/sites/torre-lume.webp") },
+  { title: "Pala", text: "Takeaway template with orders, Stripe payments and a Wallet pass.", image: asset("/img/sites/pala.webp") },
+  { title: "Lindo", text: "Template for services: book a home cleaning in a minute.", image: asset("/img/sites/lindo.webp") },
 ];
 
-export const books = [
+export const books: { what: string; from: string; cover: string; now?: boolean }[] = [
+  { what: "Electronics", from: "Paul Scherz and Simon Monk, Practical Electronics for Inventors", cover: asset("/img/books/electronics.webp"), now: true },
   { what: "C", from: "Kernighan and Ritchie, The C Programming Language", cover: asset("/img/books/c.webp") },
   { what: "C++", from: "Bjarne Stroustrup, The C++ Programming Language", cover: asset("/img/books/cpp.webp") },
   { what: "Rust", from: "The Rust Programming Language", cover: asset("/img/books/rust.webp") },

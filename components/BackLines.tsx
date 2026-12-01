@@ -1,4 +1,4 @@
-// Linee di sfondo di Off the board: verticali, sottili, appena ondulate, dietro a tutto.
+// Linee di sfondo di Side projects: verticali, sottili, appena ondulate, dietro a tutto.
 // Lo svg si stira sull'altezza della sezione (preserveAspectRatio none), quindi niente JS.
 const LINES = [
   { x: 14, a: 0.8, n: 5 },

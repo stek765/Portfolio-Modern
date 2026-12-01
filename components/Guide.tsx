@@ -1,5 +1,5 @@
 "use client";
-// Il filo che guida l'occhio in Off the board: parte sotto il titolo e scende lungo il margine sinistro,
+// Il filo che guida l'occhio in Side projects: parte sotto il titolo e scende lungo il margine sinistro,
 // con un nodo a ogni tappa ([data-step]). Si disegna mentre scorri e i nodi si accendono quando li raggiungi.
 import { useEffect, useRef, useState } from "react";
 import s from "@/app/page.module.css";

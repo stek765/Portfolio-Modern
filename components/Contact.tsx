@@ -2,12 +2,12 @@ import { me, asset } from "@/lib/content";
 import s from "@/app/page.module.css";
 import PixelGuy from "./PixelGuy";
 
-// Home: finale al tramonto. Off the board: chiusura breve, che rimanda al lavoro.
+// Home: finale al tramonto. Side projects: chiusura breve, che rimanda al lavoro.
 export default function Contact({ variant }: { variant: "home" | "more" }) {
   if (variant === "more") {
     return (
       <footer id="end" className={`wrap ${s.moreEnd}`} data-chapter="The end">
-        <a className={s.backLink} href={asset("/#work")} data-reveal>Back to the firmware work</a>
+        <a className={s.backLink} href={asset("/#work")} data-reveal>Back to work</a>
         <div className={s.endRow} data-reveal>
           <a className="link" href={`mailto:${me.email}`}>{me.email}</a>
           <a className="link" href={me.cv}>CV</a>

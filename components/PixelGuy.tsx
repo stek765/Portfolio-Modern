@@ -9,17 +9,17 @@ const K = 4;
 // Il sole del tramonto, misure condivise con Quotes: la luce dietro la citazione atterra esattamente qui.
 // x = fx * larghezza del canvas; y = hz - lift; il disco è un cerchio di raggio R blocchi da K px.
 export const SUN = { fx: 0.68, H: 300, hz: 230, lift: 26, R: 15, K, halo: 170 };
-const BODY = ["...hhh...", "..hhhhh..", "..hhhss..", "..hhsss..", "...sss...", ".bbcccc..", ".bbccccca", ".bbcccc.a", ".bbcccc..", ".bbcccc..", "..ccccc.."];
-const LEGS = {
+export const BODY = ["...hhh...", "..hhhhh..", "..hhhss..", "..hhsss..", "...sss...", ".bbcccc..", ".bbccccca", ".bbcccc.a", ".bbcccc..", ".bbcccc..", "..ccccc.."];
+export const LEGS = {
   a: ["..ll.ll..", ".ll...ll.", "ll.....l.", "l.......l", "kk.....kk"],
   b: ["...lll...", "...ll....", "..ll.....", "..l.l....", ".kk.kk..."],
   stand: ["..ll.ll..", "..ll.ll..", "..ll.ll..", "..ll.ll..", ".kkk.kkk."],
 };
 // seduto sul bordo, di profilo verso destra: cosce in avanti, gambe che pendono oltre il bordo
-const SIT = ["...hhh....", "..hhhhh...", "..hhhss...", "..hhsss...", "...sss....", ".bbcccc...", ".bbccccc..", ".bbccccca.", ".bbcccc.a.", "..ccllllll", "........ll", "........ll", "........kkk"];
-const PAL: Record<string, string> = { h: "#18161a", s: "#c9a27e", b: "#5a4430", c: "#3b4f75", a: "#3b4f75", l: "#2a2f3c", k: "#0e0e10" };
+export const SIT = ["...hhh....", "..hhhhh...", "..hhhss...", "..hhsss...", "...sss....", ".bbcccc...", ".bbccccc..", ".bbccccca.", ".bbcccc.a.", "..ccllllll", "........ll", "........ll", "........kkk"];
+export const PAL: Record<string, string> = { h: "#18161a", s: "#c9a27e", b: "#5a4430", c: "#3b4f75", a: "#3b4f75", l: "#2a2f3c", k: "#0e0e10" };
 
-const IDEAS = [
+export const IDEAS = [
   ["..#.#.#..", ".#######.", "##ooooo##", ".#ooooo#.", "##ooooo##", ".#ooooo#.", "##ooooo##", ".#######.", "..#.#.#.."],
   ["...###...", "..#...#..", "..#...#..", ".#######.", ".#ooooo#.", ".#oo#oo#.", ".#oo#oo#.", ".#ooooo#.", ".#######."],
   [".....###.", "....####.", "....#..#.", "....#..#.", "....#..#.", ".###...#.", "####..##.", "####.###.", ".##..##.."],
@@ -27,14 +27,14 @@ const IDEAS = [
   ["...###...", "..#ooo#..", ".#ooooo#.", ".#ooooo#.", ".#ooooo#.", "..#ooo#..", "...###...", "...###...", "....#...."],
 ];
 
-function sprite(ctx: CanvasRenderingContext2D, rows: string[], x: number, y: number, pal: (ch: string) => string | null) {
+export function sprite(ctx: CanvasRenderingContext2D, rows: string[], x: number, y: number, pal: (ch: string) => string | null) {
   rows.forEach((r, j) => [...r].forEach((ch, i) => {
     const c = pal(ch);
     if (c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x + i * K), Math.round(y + j * K), K, K); }
   }));
 }
-const yellow = (ch: string) => (ch === "#" ? "#ffcc00" : ch === "o" ? "rgba(255,204,0,0.28)" : null);
-function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) {
+export const yellow = (ch: string) => (ch === "#" ? "#ffcc00" : ch === "o" ? "rgba(255,204,0,0.28)" : null);
+export function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
   g.addColorStop(0, `rgba(255,204,0,${a})`); g.addColorStop(1, "rgba(255,204,0,0)");
   ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);

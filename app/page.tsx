@@ -18,12 +18,7 @@ const Letters = ({ text, from = 0 }: { text: string; from?: number }) => (
 );
 
 // Media alla sua proporzione vera: niente ritagli, niente ingrandimenti oltre la risoluzione d'origine.
-// Quando il progetto entra, il media si apre da sinistra a destra dietro una linea gialla (.wipe):
-// l'occhio la segue e arriva al testo, che compare subito dopo, riga per riga.
 function Media({ w }: { w: Work }) {
-  return <div className={s.wipe}><MediaInner w={w} /></div>;
-}
-function MediaInner({ w }: { w: Work }) {
   const m = w.media!;
   if (m.kind === "can") return <CanDemo />;
   const style = { aspectRatio: `${m.w} / ${m.h}`, maxWidth: m.w } as React.CSSProperties;
@@ -127,6 +122,8 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {/* subito sotto ai progetti minori: chi vuole vederne altri trova la porta lì */}
+            <a className={s.offLink} href={asset("/more/")} data-reveal>All my side projects</a>
           </div>
         </section>
 
@@ -145,7 +142,6 @@ export default function Home() {
               <p>I build them, break them, and play with design as much as with code. There is always something new on the desk.</p>
             </div>
           </div>
-          <a className={s.offLink} href={asset("/more/")} data-reveal>Everything I build off the board</a>
         </section>
 
         <section id="path" className={`wrap ${s.pathSec}`} data-chapter="Path">

@@ -10,7 +10,7 @@ export default function Header() {
         <nav className={s.nav}>
           <a href={asset("/#work")}>Work</a>
           <a href={asset("/#about")}>About</a>
-          <a href={asset("/more/")}>Off the board</a>
+          <a href={asset("/more/")}>Side projects</a>
           <a href={asset("/#contact")}>Contact</a>
         </nav>
       </div>
