@@ -12,7 +12,7 @@
 .termBar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgb(120 150 220 / 0.15); color: rgb(244 247 255 / 0.45); font-size: 0.72rem; }
 .termBar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4258; }
 .termBar span { margin-left: auto; }
-.termBody { padding: 14px 16px; font-size: clamp(0.68rem, 1.05vw, 0.88rem); line-height: 1.75; color: #d7e0f5; white-space: nowrap; overflow: hidden; }
+.termBody { padding: 14px 16px; font-size: clamp(0.68rem, 1.05vw, 0.88rem); line-height: 1.75; height: calc(9 * 1.75em + 28px); box-sizing: border-box; color: #d7e0f5; white-space: nowrap; overflow: hidden; } /* altezza delle 9 righe finali da subito: le righe nuove non allungano la pagina */
 .termBody p { margin: 0; text-overflow: ellipsis; overflow: hidden; }
 .dim { color: rgb(215 224 245 / 0.5); }
 .cursor { animation: blink 1s steps(1) infinite; color: #8fb1ff; }
