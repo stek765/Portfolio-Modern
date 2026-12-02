@@ -130,8 +130,10 @@ export default function PixelGuy({ mode, className }: { mode: "chase" | "lantern
     };
     // ponytail: 30 fps per la pixel art, metà lavoro e a occhio non cambia nulla
     let last = 0;
-    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (visible && t - last >= 33) { last = t; draw(t); } };
-    if (still) draw(1800); else raf = requestAnimationFrame(loop);
+    // "Riduci movimento": sempre lo stesso fotogramma, ma ridisegnato. Disegnato una volta sola sparirebbe
+    // al primo resize (che svuota il canvas) e il sole non seguirebbe lo scroll (data-sun da Quotes).
+    const loop = (t: number) => { raf = requestAnimationFrame(loop); if (visible && t - last >= 33) { last = t; draw(still ? 1800 : t); } };
+    raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [mode]);
   return <canvas ref={ref} className={className ?? "pixelGuy"} data-sunset={mode === "sunset" || undefined} aria-hidden="true" />;
