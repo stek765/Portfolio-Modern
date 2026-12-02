@@ -5,6 +5,8 @@
 .logo { height: 30px; width: auto; display: block; }
 .caret { animation: blink 1.06s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+/* il cursore lampeggia anche con "Riduci movimento": non si sposta, e il logo senza lampeggio sembra spento */
+@media (prefers-reduced-motion: reduce) { .caret { animation-duration: 1.06s !important; animation-iteration-count: infinite !important; } }
 .nav { display: flex; gap: 30px; color: var(--ink); font-weight: 500; padding: 9px 18px; background: rgb(19 21 23 / 0.6); border: 1px solid var(--rule); backdrop-filter: blur(10px); }
 .nav a { text-decoration: none; transition: color var(--d-base); }
 .nav a:hover { color: var(--accent); }
