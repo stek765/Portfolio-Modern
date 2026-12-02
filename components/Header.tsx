@@ -1,6 +1,7 @@
 import { me, asset } from "@/lib/content";
 import s from "@/app/page.module.css";
 import Tabbar from "./Tabbar";
+import Logo from "./Logo";
 
 // Stesso menu su tutte le pagine: i link portano sempre alla sezione giusta, da qualunque pagina.
 // In Side projects, passando su "Work" si scrive a mano "back to", una lettera alla volta, con una freccina verso Work.
@@ -8,7 +9,7 @@ export default function Header({ back = false }: { back?: boolean }) {
   return (
     <header className={s.bar}>
       <div className={`wrap ${s.barIn}`}>
-        <a href={asset("/")} className={s.mark} aria-label={`${me.name}, home`}><span className={s.dot} />{me.name}</a>
+        <a href={asset("/")} className={s.mark} aria-label={`${me.name}, home`}><Logo /></a>
         <nav className={s.nav}>
           <a href={asset("/#work")} className={back ? s.backTo : undefined}>
             {back && (

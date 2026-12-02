@@ -2,7 +2,9 @@
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; background: linear-gradient(rgb(11 12 13 / 0.92), rgb(11 12 13 / 0)); }
 .barIn { display: flex; justify-content: space-between; align-items: center; height: 76px; font-size: 0.9375rem; }
 .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
-.dot { width: 9px; height: 9px; background: var(--accent); }
+.logo { height: 30px; width: auto; display: block; }
+.caret { animation: blink 1.06s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 .nav { display: flex; gap: 30px; color: var(--ink); font-weight: 500; padding: 9px 18px; background: rgb(19 21 23 / 0.6); border: 1px solid var(--rule); backdrop-filter: blur(10px); }
 .nav a { text-decoration: none; transition: color var(--d-base); }
 .nav a:hover { color: var(--accent); }
@@ -421,7 +423,7 @@ a.expMedia:hover img { transform: scale(1.03); }
   .stop::before { left: -6px; top: 4px; }
   .stop[data-future] { border-top: none; border-left: 2px dashed var(--ink-35); }
   .nav { gap: 14px; padding: 8px 12px; font-size: 0.8125rem; }
-  .mark { font-size: 0.8125rem; }
+  .logo { height: 24px; }
 }
 .winTitle { display: flex; align-items: center; gap: 12px; }
 .win { width: 0.8em; height: 0.8em; flex: none; fill: #3a96dd; }
