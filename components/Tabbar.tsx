@@ -11,9 +11,14 @@ export default function Tabbar() {
   useEffect(() => {
     setHere(location.pathname.includes("/more"));
     const end = document.querySelector<HTMLElement>("[data-end-title]");
-    if (!end) return;
+    // il logo in alto c'è solo in cima alla pagina: scorrendo passerebbe sopra ai titoli (la regola CSS vale solo sul telefono)
+    const bar = document.querySelector("header");
     let raf = 0;
-    const on = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; setHide(end.getBoundingClientRect().top < innerHeight * 0.35); }); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      bar?.toggleAttribute("data-away", scrollY > 40);
+      if (end) setHide(end.getBoundingClientRect().top < innerHeight * 0.35);
+    }); };
     on();
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
