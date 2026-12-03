@@ -1,6 +1,7 @@
 import { me, asset } from "@/lib/content";
 import s from "@/app/page.module.css";
 import PixelGuy from "./PixelGuy";
+import Privacy from "./Privacy";
 
 // Home: finale al tramonto. Side projects: chiusura breve, che rimanda al lavoro.
 export default function Contact({ variant }: { variant: "home" | "more" }) {
@@ -13,7 +14,7 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
           <a className="link" href={me.cv}>CV</a>
           {me.links.map((l) => <a key={l.label} className="link" href={l.url} target="_blank" rel="noreferrer">{l.label}</a>)}
         </div>
-        <div className={s.endFoot}><span>{me.name}</span><span>Italy</span></div>
+        <div className={s.endFoot}><span>{me.name}</span><Privacy id={`privacy-${variant}`} /><span>Italy</span></div>
       </footer>
     );
   }
@@ -33,6 +34,7 @@ export default function Contact({ variant }: { variant: "home" | "more" }) {
       </section>
       <footer className={`wrap ${s.foot}`}>
         <span>{me.name}</span>
+        <Privacy id={`privacy-${variant}`} />
         <span>Italy</span>
       </footer>
       {/* "Contact" porta qui, in fondo: il tramonto si vede finito, col sole già sceso nel disegno */}

@@ -408,6 +408,11 @@ a.expMedia:hover img { transform: scale(1.03); }
 
 .foot { display: flex; justify-content: space-between; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid rgb(11 12 13 / 0.15); color: rgb(11 12 13 / 0.7); font-size: var(--t-small); }
 
+.privacyBtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.privacy { width: min(560px, calc(100vw - 40px)); padding: 24px; border: 1px solid rgb(242 242 242 / 0.15); border-radius: 12px; background: #0b0c0d; color: #f2f2f2; font-size: var(--t-small); line-height: 1.55; }
+.privacy::backdrop { background: rgb(0 0 0 / 0.5); }
+.privacy p { margin: 0 0 18px; }
+
 /* ---------- telefono: il visual cresce, non rimpicciolisce ---------- */
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 96px; gap: 56px; align-items: start; }
